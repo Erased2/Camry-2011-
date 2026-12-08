@@ -1,0 +1,3665 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Camry 2011" />
+  <title>Camry 2011 | Service & Maintenance Tracker</title>
+
+  <!-- Google Fonts: Tajawal for crisp, modern Arabic & English numerals -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar and smooth transitions */
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Clean subtle row hover & smooth accordion transition */
+    .part-row {
+      transition: background-color 0.15s ease;
+    }
+    .section-chevron {
+      transition: transform 0.2s ease;
+    }
+    .section-collapsed .section-chevron {
+      transform: rotate(90deg);
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printReportArea, #printReportArea * { visibility: visible; }
+      #printReportArea {
+        position: absolute;
+        inset: 0;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 dark:bg-[#0b1120] dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen flex flex-col pt-16 sm:pt-[68px]">
+
+  <!-- Fixed Top Navigation Header (Moves smoothly with scroll) -->
+  <header class="fixed top-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[68px] flex items-center justify-between gap-3">
+      
+      <!-- RIGHT SIDE: Unified "القوائم" Dropdown Button -->
+      <div class="relative flex items-center gap-2">
+        <button id="quickMenuToggleBtn" type="button" aria-expanded="false" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700 text-white shadow-xs transition-all cursor-pointer">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>القوائم</span>
+          <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Install PWA Button (Hidden unless supported) -->
+        <button id="installAppBtn" type="button" class="hidden items-center gap-1 px-2.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors cursor-pointer shrink-0">
+          <span>تثبيت</span>
+        </button>
+
+        <!-- Unified Dropdown Menu (Opens cleanly on the Right) -->
+        <div id="quickActionsDropdown" class="hidden absolute right-0 top-full mt-2 w-72 sm:w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-2.5 z-50 space-y-1.5 text-right max-h-[82vh] overflow-y-auto">
+          
+          <!-- Section 1: Batch Workshop Entry -->
+          <div class="px-2.5 py-1 text-[10px] font-extrabold text-slate-400">تسجيل مجمّع (دخلة ورشة)</div>
+          <button type="button" onclick="closeQuickMenu(); openBatchModal();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-extrabold bg-blue-50/90 hover:bg-blue-100 dark:bg-blue-950/50 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 transition-colors cursor-pointer">
+            <span>📦 صيانة مجمّعة (عدة قطع)</span>
+            <span class="text-[10px] opacity-75">مخصص</span>
+          </button>
+          <div class="grid grid-cols-2 gap-1">
+            <button type="button" onclick="closeQuickMenu(); openBatchModal('tuneup');" class="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+              <span>⚡ تصفية مكينة</span>
+            </button>
+            <button type="button" onclick="closeQuickMenu(); openBatchModal('suspension');" class="flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-800/70 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+              <span>🔧 تجديد عضلات</span>
+            </button>
+          </div>
+
+          <div class="border-t border-slate-100 dark:border-slate-800 my-1"></div>
+
+          <!-- Section 2: Quick Part Access -->
+          <div class="px-2.5 py-0.5 text-[10px] font-extrabold text-slate-400">الوصول السريع للقطع</div>
+          <div class="grid grid-cols-2 gap-1">
+            <button type="button" onclick="closeQuickMenu(); openPartDetailsModal('core-oil-engine');" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+              <span>🛢️ زيت المكينة</span>
+            </button>
+            <button type="button" onclick="closeQuickMenu(); openPartDetailsModal('core-brk-pads');" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+              <span>🛑 الفحمات</span>
+            </button>
+            <button type="button" onclick="closeQuickMenu(); openPartDetailsModal('core-oil-cabin');" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+              <span>❄️ فلتر المكيف</span>
+            </button>
+            <button type="button" onclick="closeQuickMenu(); openPartDetailsModal('core-sus-align');" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+              <span>⚖️ ميزان أذرعة</span>
+            </button>
+          </div>
+
+          <div class="border-t border-slate-100 dark:border-slate-800 my-1"></div>
+
+          <!-- Section 3: Secondary Tools (Reports, Specs, Cloud, Backup, Theme) -->
+          <div class="px-2.5 py-0.5 text-[10px] font-extrabold text-slate-400">الأدوات والتقارير والإعدادات</div>
+          <button type="button" onclick="closeQuickMenu(); openSpecsModal();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <span>📖 دليل مواصفات وأرقام الكامري</span>
+            <span class="text-[10px] text-slate-400">مرجع</span>
+          </button>
+
+          <button id="openReportModalBtn" type="button" onclick="closeQuickMenu();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <span>📄 تقرير الصيانة (PDF / واتساب)</span>
+            <span class="text-[10px] text-indigo-600 dark:text-indigo-400 font-extrabold">مشاركة</span>
+          </button>
+
+          <button id="openCloudModalBtn" type="button" onclick="closeQuickMenu();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <span class="inline-flex items-center gap-2">
+              <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-slate-400 shrink-0"></span>
+              <span>المزامنة السحابية</span>
+            </span>
+            <span id="cloudStatusText" class="text-[10px] font-extrabold text-slate-500">سحابي</span>
+          </button>
+
+          <button id="openBackupModalBtn" type="button" onclick="closeQuickMenu();" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <span>💾 النسخ الاحتياطي وتصدير Excel</span>
+            <span class="text-[10px] text-blue-600 dark:text-blue-400 font-extrabold">JSON / CSV</span>
+          </button>
+
+          <button id="themeToggleBtn" type="button" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            <span class="dark:hidden">🌙 تفعيل الوضع الليلي</span>
+            <span class="hidden dark:inline">☀️ تفعيل الوضع النهاري</span>
+            <span class="text-[10px] text-slate-400">المظهر</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- LEFT SIDE: Car Profile & Identity -->
+      <div class="flex items-center gap-2.5 shrink-0" dir="ltr">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-900 dark:bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-xs">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h.01M16 17h.01M3 13l1.5-4.5A2 2 0 016.4 7h11.2a2 2 0 011.9 1.5L21 13m-18 0v4a1 1 0 001 1h1a1 1 0 001-1v-1h12v1a1 1 0 001 1h1a1 1 0 001-1v-4m-18 0h18" />
+          </svg>
+        </div>
+        <div class="text-left">
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <h1 class="text-sm sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Camry 2011
+            </h1>
+            <span class="px-1.5 sm:px-2 py-0.5 rounded-md text-[10px] sm:text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
+              GLX 2.4L
+            </span>
+          </div>
+          <p class="hidden sm:block text-[11px] font-bold text-slate-500 dark:text-slate-400 text-left tracking-wide" dir="ltr">
+            Service &amp; Maintenance Tracker
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
+
+    <!-- Smart Backup Reminder Banner (Feature 5) -->
+    <div id="backupReminderBanner" class="hidden rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800/70 px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse shrink-0"></span>
+        <p class="text-xs sm:text-sm text-blue-950 dark:text-blue-200 font-medium">
+          أضفت <strong id="unsavedOpsCountText">5</strong> عمليات صيانة جديدة منذ آخر نسخة احتياطية! يُنصح بتنزيل نسخة احتياطية الآن لحفظ سجلاتك بأمان.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="quickBackupNowBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer">
+          تنزيل نسخة الآن
+        </button>
+        <button id="dismissBackupReminderBtn" type="button" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-blue-700 dark:text-blue-300 hover:bg-blue-100 dark:hover:bg-blue-900/50 transition-colors cursor-pointer">
+          تذكيري لاحقاً
+        </button>
+      </div>
+    </div>
+
+    <!-- Sample Data Banner -->
+    <div id="sampleDataBanner" class="hidden rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 px-4 py-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <p class="text-xs sm:text-sm text-amber-950 dark:text-amber-200 font-medium">
+        معروض حالياً بيانات تجريبية توضيحية. يمكنك مسحها والبدء بسجلات سيارتك الفعلية في أي وقت.
+      </p>
+      <button id="clearSampleBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-extrabold bg-amber-600 hover:bg-amber-700 text-white transition-colors cursor-pointer shrink-0">
+        مسح البيانات التجريبية
+      </button>
+    </div>
+
+    <!-- Clean Metrics Strip + Current Odometer & Maintenance Alerts (Features 1 & 4) -->
+    <section aria-label="ملخص الصيانة والتكاليف" class="space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-200 dark:divide-slate-800 shadow-xs">
+        <div class="p-4 sm:px-6">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">إجمالي المصروفات</span>
+            <select id="yearFilterSelect" aria-label="تصفية المصروفات حسب السنة" class="text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-lg px-2 py-0.5 border border-slate-200 dark:border-slate-700 cursor-pointer">
+              <option value="all">كل السنوات</option>
+            </select>
+          </div>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span id="statTotalCost" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</span>
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">ريال</span>
+          </div>
+          <div id="statCostBreakdown" class="mt-1 text-xs text-slate-400 dark:text-slate-500">
+            قطع: 0 ريال • شغل يد: 0 ريال
+          </div>
+        </div>
+
+        <div class="p-4 sm:px-6">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-medium text-slate-500 dark:text-slate-400">عمليات الصيانة</span>
+            <button id="toggleAnalyticsBtn" type="button" class="text-[11px] font-bold text-blue-600 dark:text-blue-400 hover:underline cursor-pointer">
+              توزيع المصاريف ▾
+            </button>
+          </div>
+          <div class="mt-1 flex items-baseline gap-1.5">
+            <span id="statTotalCount" class="text-2xl font-extrabold text-slate-900 dark:text-white">0</span>
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">عملية</span>
+          </div>
+          <div id="statLastDate" class="mt-1 text-xs text-slate-400 dark:text-slate-500">
+            آخر صيانة: لا يوجد بعد
+          </div>
+        </div>
+
+        <div class="p-4 sm:px-6">
+          <div class="flex items-center justify-between gap-2">
+            <label for="currentOdometerInput" class="text-xs font-medium text-slate-500 dark:text-slate-400">ممشى السيارة الحالي (كم)</label>
+            <span id="alertsCountBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+              0 تنبيهات
+            </span>
+          </div>
+          <div class="mt-1 flex items-center gap-2">
+            <input id="currentOdometerInput" type="number" min="0" placeholder="أدخل الممشى الحالي..." class="w-full max-w-[175px] px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-base sm:text-lg font-extrabold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">كم</span>
+          </div>
+          <div id="statOdometerHint" class="mt-1 text-xs text-slate-400 dark:text-slate-500">
+            يُستخدم لحساب العمر المتبقي للقطع
+          </div>
+        </div>
+      </div>
+
+      <!-- Collapsible Expense Analytics Breakdown (Feature 4) -->
+      <div id="analyticsPanel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 space-y-3 shadow-xs">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-200">توزيع المصروفات حسب أقسام السيارة</h3>
+          <span id="analyticsYearLabel" class="text-xs text-slate-400">جميع السنوات</span>
+        </div>
+        <div id="analyticsBarsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Smart Maintenance Alerts Strip (Feature 1) -->
+      <div id="smartAlertsPanel" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-amber-200/90 dark:border-amber-800/60 p-3.5 sm:p-4 space-y-2.5 shadow-xs">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <h3 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-200">تنبيهات الصيانة الدورية بناءً على الممشى الحالي</h3>
+          </div>
+          <span class="text-[11px] text-slate-400">اضغط على القطعة للتسجيل</span>
+        </div>
+        <div id="smartAlertsList" class="flex flex-wrap gap-2">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace Layout: Clean Sidebar Categories (Desktop) + Structured Sections List -->
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- Sidebar Navigation (Desktop) / Horizontal Tabs (Mobile & Tablet) -->
+      <aside aria-label="الأقسام" class="w-full lg:w-64 shrink-0 lg:sticky lg:top-20 space-y-3">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-2 lg:p-3 shadow-xs">
+          <div class="hidden lg:flex items-center justify-between px-3 py-2 text-xs font-extrabold text-slate-400 dark:text-slate-500">
+            <span>أقسام السيارة</span>
+            <span class="text-[11px] font-medium">8 أقسام</span>
+          </div>
+          <nav id="categoryFilterBar" class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar">
+            <!-- Populated dynamically via JS -->
+          </nav>
+        </div>
+      </aside>
+
+      <!-- Main Directory Area -->
+      <div class="flex-1 min-w-0 w-full space-y-4">
+
+        <!-- Search, Filter & Expand/Collapse Toolbar -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-3.5 flex flex-col sm:flex-row gap-3 shadow-xs">
+          <div class="relative flex-1">
+            <span class="absolute inset-y-0 right-3.5 flex items-center text-slate-400 pointer-events-none">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+              </svg>
+            </span>
+            <input id="searchInput" type="text" placeholder="ابحث عن قطعة (مثال: مساعدات، عكس، زيت، كرسي)..." class="w-full pr-10 pl-8 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 transition-all" />
+            <button id="clearSearchBtn" type="button" aria-label="مسح البحث" class="hidden absolute inset-y-0 left-3 items-center text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs cursor-pointer">
+              ✕
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <select id="statusFilterSelect" aria-label="تصفية حسب الحالة" class="flex-1 sm:flex-initial px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500 cursor-pointer">
+              <option value="all">جميع الحالات</option>
+              <option value="changed">تم تغييرها فقط</option>
+              <option value="unchanged">لم تُغيّر بعد</option>
+            </select>
+
+            <button id="toggleAllSectionsBtn" type="button" title="طي أو فتح جميع الأقسام" class="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 dark:bg-slate-800/80 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 transition-colors cursor-pointer shrink-0">
+              طي الكل
+            </button>
+          </div>
+        </div>
+
+        <!-- Results Summary Bar -->
+        <div class="flex items-center justify-between px-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <div class="flex items-center gap-2">
+            <span id="currentSectionHeading" class="font-extrabold text-sm text-slate-800 dark:text-slate-200">جميع الأقسام</span>
+            <span id="filteredCountBadge" class="px-2.5 py-0.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">0</span>
+          </div>
+          <span id="filteredSumBadge" class="font-extrabold text-slate-700 dark:text-slate-300">
+            الإجمالي: 0 ريال
+          </span>
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+          <p class="text-sm font-bold text-slate-800 dark:text-slate-100">لا توجد نتائج مطابقة للبحث الحالي</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+            يمكنك تعديل كلمات البحث أو إضافة هذا البند كعنصر جديد في القائمة الخاصة.
+          </p>
+          <div class="pt-1">
+            <button type="button" id="emptyAddSpecialBtn" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-colors cursor-pointer">
+              + إضافة إلى القائمة الخاصة
+            </button>
+          </div>
+        </div>
+
+        <!-- Grouped Sections & Clean Unified Directory Container -->
+        <div id="partsGridContainer" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs divide-y divide-slate-200 dark:divide-slate-800">
+          <!-- Sections & Rows rendered by JS -->
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-slate-200/80 dark:border-slate-800/80 py-5 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>
+      <strong class="text-slate-700 dark:text-slate-200" dir="ltr">Camry 2011</strong> — القوائم الأساسية ثابتة ومحمية من الحذف، وتدعم التصدير الدائم (JSON & Excel).
+    </p>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: PART DETAILS & CHANGE LOGS (التغيير الأول، الثاني، الثالث...) -->
+  <!-- ===================================================================== -->
+  <div id="partDetailsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40 gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="detailModalIcon" class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-lg shrink-0">🔧</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h3 id="detailPartTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate">اسم القطعة</h3>
+              <span id="detailPartLockBadge" class="px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200">
+                🔒 قطعة أساسية ثابتة
+              </span>
+            </div>
+            <p id="detailPartCategory" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">التصنيف</p>
+          </div>
+        </div>
+        <button type="button" onclick="closePartDetailsModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <!-- Modal Body: List of Changes + Add/Edit Change Form -->
+      <div class="p-5 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Existing Changes Timeline for this Part -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-200">
+              سجل التغييرات لهذه القطعة (<span id="detailChangesCount">0</span>)
+            </h4>
+            <span id="detailPartTotalCost" class="text-xs font-bold text-blue-600 dark:text-blue-400">
+              الإجمالي: 0 ريال
+            </span>
+          </div>
+
+          <div id="partChangesList" class="space-y-2.5">
+            <!-- Populated dynamically with Change #1, Change #2, etc. -->
+          </div>
+        </div>
+
+        <!-- Add / Edit Change Sub-Form -->
+        <form id="changeEntryForm" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3.5">
+          <input type="hidden" id="detailPartId" />
+          <input type="hidden" id="editingChangeId" />
+
+          <div class="flex items-center justify-between gap-2 flex-wrap border-b border-slate-200/80 dark:border-slate-700 pb-2.5">
+            <span id="changeFormHeading" class="text-xs sm:text-sm font-extrabold text-indigo-700 dark:text-indigo-300">
+              ➕ تسجيل التغيير الأول (1)
+            </span>
+            <button id="cancelEditChangeBtn" type="button" class="hidden text-xs font-bold text-rose-600 hover:underline cursor-pointer">
+              إلغاء التعديل والعودة للإضافة
+            </button>
+          </div>
+
+          <!-- Optional Custom Item Name Edit (Only enabled for Special List items) -->
+          <div id="specialItemNameEditWrap" class="hidden">
+            <label for="specialItemNameInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              اسم البند في القائمة الخاصة <span class="text-rose-500">*</span>
+            </label>
+            <input id="specialItemNameInput" type="text" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <!-- Sub-Options / Side Selector (Appears for parts with types, sides, or specs) -->
+          <div id="changeSubPartWrap" class="hidden space-y-1.5">
+            <label for="changeSubPartSelect" class="block text-xs font-bold text-indigo-700 dark:text-indigo-300">
+              حدد النوع / الجهة / المواصفة <span class="text-rose-500">*</span>
+            </label>
+            <select id="changeSubPartSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-800 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+            </select>
+            <!-- Smart AI Mileage Recommendation Hint -->
+            <div id="aiSmartIntervalHint" class="hidden px-3 py-2 rounded-xl bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/60 text-xs text-indigo-900 dark:text-indigo-200 flex items-center justify-between gap-2">
+              <span id="aiSmartIntervalText" class="font-bold"></span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-extrabold shrink-0">تقدير ذكي</span>
+            </div>
+          </div>
+
+          <!-- Date & Odometer -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="changeDate" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                تاريخ التغيير <span class="text-rose-500">*</span>
+              </label>
+              <input id="changeDate" type="date" required class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div>
+              <label for="changeOdometer" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                قراءة العداد وقتها (كم)
+              </label>
+              <input id="changeOdometer" type="number" min="0" placeholder="مثال: 254000" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <!-- Prices -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label for="changePartPrice" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                سعر القطعة (ريال)
+              </label>
+              <input id="changePartPrice" type="number" min="0" step="0.01" placeholder="0" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div>
+              <label for="changeLaborPrice" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                شغل اليد (ريال)
+              </label>
+              <input id="changeLaborPrice" type="number" min="0" step="0.01" placeholder="0" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div class="flex flex-col justify-center px-3.5 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/60">
+              <span class="text-[11px] font-bold text-blue-600 dark:text-blue-300">الإجمالي لهذه العملية</span>
+              <span id="changeTotalPreview" class="text-sm font-extrabold text-blue-900 dark:text-white mt-0.5">0 ريال</span>
+            </div>
+          </div>
+
+          <!-- Brand & Workshop -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="changeBrand" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                ماركة / جودة القطعة
+              </label>
+              <input id="changeBrand" type="text" list="brandSuggestions" placeholder="مثال: وكالة تويوتا، KYB، 555..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <datalist id="brandSuggestions">
+                <option value="وكالة تويوتا (أصلي)"></option>
+                <option value="ياباني KYB"></option>
+                <option value="ياباني 555"></option>
+                <option value="ياباني Denso"></option>
+                <option value="ياباني Aisin"></option>
+                <option value="ياباني NGK"></option>
+                <option value="تجاري / بديل"></option>
+              </datalist>
+            </div>
+
+            <div>
+              <label for="changeWorkshop" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                الورشة أو المحل
+              </label>
+              <input id="changeWorkshop" type="text" placeholder="مثال: ميزان العضيب، النهدي..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <!-- Warranty & Notes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="changeWarranty" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                الضمان أو موعد التغيير القادم
+              </label>
+              <input id="changeWarranty" type="text" placeholder="مثال: ضمان سنة أو عند 260,000 كم" class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+
+            <div>
+              <label for="changeNotes" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                ملاحظات إضافية
+              </label>
+              <input id="changeNotes" type="text" placeholder="أي ملاحظة فنية أو رقم فاتورة..." class="w-full px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            </div>
+          </div>
+
+          <!-- Receipt Photo Attachment with Smart Auto-Compression (Feature 3) -->
+          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-slate-800 dark:text-slate-200">إرفاق صورة الفاتورة (اختياري)</div>
+                <div class="text-[11px] text-slate-400">تُضغط تلقائياً لحجم خفيف لحفظ الضمان والمرجع</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <div id="receiptPreviewBox" class="hidden items-center gap-1.5">
+                <img id="receiptPreviewImg" src="" alt="معاينة الفاتورة" class="w-10 h-10 object-cover rounded-lg border border-slate-300 dark:border-slate-600 cursor-pointer" onclick="openReceiptViewer(this.src)" />
+                <button type="button" id="removeReceiptBtn" class="px-2 py-1 rounded-lg text-[11px] font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 cursor-pointer">
+                  إزالة
+                </button>
+              </div>
+              <label class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+                <span id="receiptUploadLabel">اختر / صور فاتورة</span>
+                <input id="changeReceiptInput" type="file" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <div class="pt-1 flex items-center justify-end gap-2">
+            <button type="button" onclick="closePartDetailsModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-200 transition-colors cursor-pointer">
+              إغلاق
+            </button>
+            <button id="saveChangeBtn" type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors cursor-pointer">
+              حفظ التغيير الأول (1)
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: ADD NEW ITEM TO SPECIAL LIST ("قائمة خاصة")                  -->
+  <!-- ===================================================================== -->
+  <div id="specialItemModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">إضافة بند جديد إلى القائمة الخاصة</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">للإكسسوارات، التعديلات، أو الملاحظات الخارجية</p>
+        </div>
+        <button type="button" onclick="closeSpecialItemModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <form id="specialItemForm" class="p-5 space-y-4">
+        <div>
+          <label for="newSpecialTitle" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+            اسم القطعة / البند / الملاحظة <span class="text-rose-500">*</span>
+          </label>
+          <input id="newSpecialTitle" type="text" required placeholder="مثال: تظليل عازل حراري، تنجيد مراتب، شاشة أندرويد..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newSpecialDate" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              التاريخ <span class="text-rose-500">*</span>
+            </label>
+            <input id="newSpecialDate" type="date" required class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="newSpecialOdo" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              قراءة العداد (كم)
+            </label>
+            <input id="newSpecialOdo" type="number" min="0" placeholder="اختياري" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="newSpecialPartPrice" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              التكلفة / السعر (ريال)
+            </label>
+            <input id="newSpecialPartPrice" type="number" min="0" step="0.01" placeholder="0" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="newSpecialLaborPrice" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              شغل اليد / التركيب (ريال)
+            </label>
+            <input id="newSpecialLaborPrice" type="number" min="0" step="0.01" placeholder="0" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="newSpecialNotes" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+            ملاحظات وتفاصيل
+          </label>
+          <textarea id="newSpecialNotes" rows="2" placeholder="اكتب أي تفاصيل أو ملاحظات تهمك هنا..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+        </div>
+
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button type="button" onclick="closeSpecialItemModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+            إلغاء
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer">
+            حفظ في القائمة الخاصة
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: BACKUP, RESTORE & EXCEL EXPORT                               -->
+  <!-- ===================================================================== -->
+  <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">النسخ الاحتياطي وتصدير التقارير</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">احفظ بياناتك مدى الحياة أو استعدها في أي جهاز</p>
+        </div>
+        <button type="button" onclick="closeBackupModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <!-- Export JSON -->
+        <div class="p-4 rounded-2xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 flex items-center justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">نسخة احتياطية كاملة (JSON)</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">احفظها في Google Drive أو تيليجرام لاستعادتها مستقبلاً</p>
+          </div>
+          <button id="exportJsonBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shrink-0 transition-colors cursor-pointer">
+            تنزيل JSON
+          </button>
+        </div>
+
+        <!-- Export CSV / Excel -->
+        <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">تصدير جدول Excel / CSV</h4>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">ملف جدول منسق باللغة العربية لفتحه في Excel</p>
+          </div>
+          <button id="exportCsvBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shrink-0 transition-colors cursor-pointer">
+            تصدير Excel
+          </button>
+        </div>
+
+        <!-- Import JSON -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-center justify-between gap-3">
+          <div>
+            <h4 class="text-sm font-extrabold text-slate-900 dark:text-white">استعادة نسخة احتياطية</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">اختر ملف JSON محفوظ مسبقاً لاسترجاع جميع سجلاتك</p>
+          </div>
+          <label class="px-4 py-2.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white shrink-0 transition-colors cursor-pointer">
+            <span>رفع ملف</span>
+            <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: CONFIRMATION DIALOG                                          -->
+  <!-- ===================================================================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-sm rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl p-5 space-y-4">
+      <div class="space-y-1.5">
+        <h3 id="confirmTitle" class="text-base font-extrabold text-slate-900 dark:text-white">تأكيد الإجراء</h3>
+        <p id="confirmMessage" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">هل أنت متأكد؟</p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+          إلغاء
+        </button>
+        <button id="confirmProceedBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer">
+          نعم، تأكيد
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: CLOUD SYNC SETTINGS (Firebase Realtime Database)             -->
+  <!-- ===================================================================== -->
+  <div id="cloudSyncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-lg rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">المزامنة السحابية الدائمة (Cloud Sync)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">اربط التطبيق بحسابك في Firebase لمزامنة بياناتك تلقائياً بين أجهزتك</p>
+        </div>
+        <button type="button" onclick="closeCloudModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div class="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-blue-950/30 border border-blue-200/80 dark:border-blue-800/60 text-xs text-slate-700 dark:text-slate-300 space-y-1.5 leading-relaxed">
+          <div class="font-extrabold text-blue-800 dark:text-blue-300">طريقة الحصول على رابطك السحابي المجاني في دقيقة واحدة:</div>
+          <ol class="list-decimal list-inside space-y-1">
+            <li>ادخل موقع <span class="font-bold" dir="ltr">console.firebase.google.com</span> وأنشئ مشروعاً جديداً.</li>
+            <li>من القائمة اختر <span class="font-bold">Build &gt; Realtime Database</span> واضغط <span class="font-bold">Create Database</span>.</li>
+            <li>انسخ رابط القاعدة (ينتهي بـ <span class="font-mono text-[11px]" dir="ltr">.firebaseio.com</span> أو <span class="font-mono text-[11px]" dir="ltr">.firebasedatabase.app</span>) والصقه بالأسفل.</li>
+          </ol>
+        </div>
+
+        <form id="cloudConfigForm" class="space-y-3.5">
+          <div>
+            <label for="firebaseDbUrlInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              رابط قاعدة البيانات السحابية (Firebase Database URL)
+            </label>
+            <input id="firebaseDbUrlInput" type="url" dir="ltr" placeholder="https://camry-2011-default-rtdb.firebaseio.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div>
+            <label for="firebaseSecretKeyInput" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+              رمز الحماية / المجلد الخاص (Sync Key) <span class="text-slate-400 font-normal">(اختياري لخصوصية أعلى)</span>
+            </label>
+            <input id="firebaseSecretKeyInput" type="text" dir="ltr" placeholder="camry_glx_private_key" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-mono text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+            <button id="disconnectCloudBtn" type="button" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer">
+              فصل الربط السحابي
+            </button>
+            <div class="flex items-center gap-2 mr-auto">
+              <button id="manualSyncNowBtn" type="button" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors cursor-pointer">
+                مزامنة الآن ↻
+              </button>
+              <button type="submit" class="px-5 py-2.5 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer">
+                حفظ وربط السحابة
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 6: PRINTABLE & SHAREABLE SERVICE REPORT (Feature 2)             -->
+  <!-- ===================================================================== -->
+  <div id="reportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40 gap-2 flex-wrap">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">تقرير سجل الصيانة المعتمد</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">جاهز للطباعة أو الحفظ كـ PDF أو المشاركة عبر واتساب</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="copyWhatsappReportBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white transition-colors cursor-pointer">
+            نسخ لواتساب
+          </button>
+          <button id="printReportBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer">
+            طباعة / PDF
+          </button>
+          <button type="button" onclick="closeReportModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div id="printReportArea" class="p-5 sm:p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 7: RECEIPT PHOTO VIEWER                                         -->
+  <!-- ===================================================================== -->
+  <div id="receiptViewerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+    <div class="relative max-w-2xl w-full bg-white dark:bg-slate-900 rounded-2xl p-2 shadow-2xl">
+      <button type="button" onclick="closeReceiptViewer()" class="absolute top-4 left-4 w-9 h-9 rounded-full bg-slate-900/80 text-white font-bold flex items-center justify-center hover:bg-slate-900 cursor-pointer">
+        ✕
+      </button>
+      <img id="receiptFullImg" src="" alt="صورة الفاتورة" class="w-full max-h-[82vh] object-contain rounded-xl" />
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 8: MULTI-PART BATCH WORKSHOP ENTRY (صيانة مجمّعة لدخلة واحدة)  -->
+  <!-- ===================================================================== -->
+  <div id="batchEntryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-3xl rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40 gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">تسجيل صيانة مجمّعة (دخلة ورشة واحدة)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">اختر عدة قطع غيّرتها في نفس الزيارة وسجّلها دفعة واحدة بنفس التاريخ والممشى</p>
+        </div>
+        <button type="button" onclick="closeBatchModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <form id="batchEntryForm" class="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
+        <!-- Quick Preset Bundles -->
+        <div class="space-y-1.5">
+          <span class="block text-xs font-extrabold text-slate-700 dark:text-slate-300">حزم جاهزة سريعة (اضغط لتعبئة القطع تلقائياً):</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="applyBatchPreset('tuneup')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-50 hover:bg-blue-100 dark:bg-blue-950/50 dark:hover:bg-blue-900/60 text-blue-700 dark:text-blue-300 border border-blue-200/80 dark:border-blue-800 transition-colors cursor-pointer">
+              ⚡ تصفية مكينة (بواجي + فلتر هواء + بوابة + صفاية)
+            </button>
+            <button type="button" onclick="applyBatchPreset('fluids')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 transition-colors cursor-pointer">
+              🛢️ صيانة دورية شاملة (زيت مكينة + فلتر هواء + فلتر مكيف)
+            </button>
+            <button type="button" onclick="applyBatchPreset('suspension')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800 transition-colors cursor-pointer">
+              🔧 تجديد عضلات (مساعدات + مقصات + مسامير توازن + ميزان)
+            </button>
+            <button type="button" onclick="applyBatchPreset('brakes')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800 transition-colors cursor-pointer">
+              🛑 صيانة فرامل (فحمات + هوبات + زيت فرامل)
+            </button>
+          </div>
+        </div>
+
+        <!-- Shared Visit Details (Date, Odometer, Workshop, Brand) -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div>
+            <label for="batchDate" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">التاريخ الموحد <span class="text-rose-500">*</span></label>
+            <input id="batchDate" type="date" required class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="batchOdometer" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">قراءة العداد (كم)</label>
+            <input id="batchOdometer" type="number" min="0" placeholder="مثال: 255000" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="batchWorkshop" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">اسم الورشة / المركز</label>
+            <input id="batchWorkshop" type="text" placeholder="مثال: ورشة الوفاء" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div>
+            <label for="batchBrand" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">الماركة الافتراضية</label>
+            <input id="batchBrand" type="text" list="brandSuggestions" placeholder="مثال: وكالة تويوتا" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- Dynamic Rows of Selected Parts -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-200">القطع المشمولة في هذه الزيارة (<span id="batchRowsCount">0</span>)</span>
+            <button type="button" id="addBatchRowBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-700 text-white transition-colors cursor-pointer">
+              + إضافة قطعة للقائمة
+            </button>
+          </div>
+
+          <div id="batchRowsContainer" class="space-y-2.5">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Shared Notes & Live Batch Total -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div class="flex-1">
+            <input id="batchNotes" type="text" placeholder="ملاحظات عامة على دخلة الورشة (اختياري)..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <div class="px-4 py-2 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-800/60 shrink-0 text-right">
+            <span class="text-[11px] font-bold text-blue-600 dark:text-blue-300 block">الإجمالي الكلي للزيارة</span>
+            <span id="batchGrandTotalPreview" class="text-sm sm:text-base font-extrabold text-blue-900 dark:text-white">0 ريال</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-1">
+          <button type="button" onclick="closeBatchModal()" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+            إلغاء
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-sm transition-colors cursor-pointer">
+            حفظ جميع القطع دفعة واحدة
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 9: CAMRY 2011 QUICK SPECS & OEM PART NUMBERS REFERENCE          -->
+  <!-- ===================================================================== -->
+  <div id="specsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-auto">
+      <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/70 dark:bg-slate-800/40">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 dark:text-white">دليل مواصفات وأرقام قطع كامري 2011 (2.4L 2AZ-FE)</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">مرجع سريع للكميات واللزوجة وأرقام القطع الأصلية عند الشراء</p>
+        </div>
+        <button type="button" onclick="closeSpecsModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[78vh] overflow-y-auto text-xs">
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-1">
+          <div class="font-extrabold text-blue-700 dark:text-blue-400 text-sm">🛢️ زيت المكينة والسيفون</div>
+          <div>• السعة مع السيفون: <strong>4.3 لتر</strong> (4 علب وثلث)</div>
+          <div>• السعة بدون سيفون: <strong>4.0 لتر</strong></div>
+          <div>• اللزوجة الموصى بها: <strong>5W-30</strong> أو <strong>10W-30</strong></div>
+          <div>• رقم سيفون الوكالة: <strong dir="ltr">90915-YZZD2 / 90915-YZZE2</strong></div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-1">
+          <div class="font-extrabold text-indigo-700 dark:text-indigo-400 text-sm">⚙️ زيت القير الأوتوماتيك (5 سرعات)</div>
+          <div>• النوع المعتمد حصراً: <strong dir="ltr">Toyota Genuine ATF WS</strong></div>
+          <div>• كمية التغيير الجزئي: <strong>3.5 إلى 4 لتر</strong> تقريباً</div>
+          <div>• التنبيه: يُفحص مستوى الزيت والسيارة شغالة وحرارتها طبيعية</div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-1">
+          <div class="font-extrabold text-emerald-700 dark:text-emerald-400 text-sm">⚡ البواجي (4 سلندر)</div>
+          <div>• رقم بواجي دينسو: <strong dir="ltr">Denso SK20R11</strong> (إيريديوم)</div>
+          <div>• رقم بواجي NGK: <strong dir="ltr">NGK IFR6T11</strong> (ليزر إيريديوم)</div>
+          <div>• رقم الوكالة: <strong dir="ltr">90919-01210</strong></div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-1">
+          <div class="font-extrabold text-amber-700 dark:text-amber-400 text-sm">❄️ التبريد والتكييف</div>
+          <div>• ماء الرديتر: <strong>تويوتا الوردي (Super Long Life)</strong> — السعة ~ 6.4 لتر</div>
+          <div>• غاز الفريون: <strong dir="ltr">R134a</strong> (الكمية ~ 470 - 530 جرام)</div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-1">
+          <div class="font-extrabold text-purple-700 dark:text-purple-400 text-sm">🔋 البطارية والكهرباء</div>
+          <div>• مقاس البطارية: <strong>65 إلى 70 أمبير</strong> (أصابع مقلوبة / يمين)</div>
+          <div>• لمبات الواطي: <strong dir="ltr">H11</strong> | العالي: <strong dir="ltr">HB3 (9005)</strong> | الضباب: <strong dir="ltr">H11</strong></div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 space-y-1">
+          <div class="font-extrabold text-rose-700 dark:text-rose-400 text-sm">🛞 الكفرات والفرامل</div>
+          <div>• مقاس كفرات GLX: <strong dir="ltr">215/60 R16</strong></div>
+          <div>• ضغط الهواء المثالي: <strong>32 PSI</strong> (بارد)</div>
+          <div>• زيت الفرامل: <strong dir="ltr">DOT 3</strong> أو <strong dir="ltr">DOT 4</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:w-80 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT                                                -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Storage & Cloud Keys ---
+      const STORAGE_KEY = 'camry_2011_fixed_catalog_v2';
+      const SAMPLE_FLAG_KEY = 'camry_2011_sample_seeded_v2';
+      const THEME_KEY = 'camry_2011_theme';
+      const CLOUD_CONFIG_KEY = 'camry_2011_cloud_config_v1';
+
+      // --- DOM Elements ---
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const partsGridContainer = document.getElementById('partsGridContainer');
+      const categoryFilterBar = document.getElementById('categoryFilterBar');
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const statusFilterSelect = document.getElementById('statusFilterSelect');
+      const toggleAllSectionsBtn = document.getElementById('toggleAllSectionsBtn');
+      const emptyState = document.getElementById('emptyState');
+      const sampleDataBanner = document.getElementById('sampleDataBanner');
+      const backupReminderBanner = document.getElementById('backupReminderBanner');
+      const toastContainer = document.getElementById('toastContainer');
+      const currentOdometerInput = document.getElementById('currentOdometerInput');
+      const yearFilterSelect = document.getElementById('yearFilterSelect');
+
+      // Modals & Forms
+      const partDetailsModal = document.getElementById('partDetailsModal');
+      const changeEntryForm = document.getElementById('changeEntryForm');
+      const specialItemModal = document.getElementById('specialItemModal');
+      const specialItemForm = document.getElementById('specialItemForm');
+      const backupModal = document.getElementById('backupModal');
+      const confirmModal = document.getElementById('confirmModal');
+      const cloudSyncModal = document.getElementById('cloudSyncModal');
+      const reportModal = document.getElementById('reportModal');
+      const receiptViewerModal = document.getElementById('receiptViewerModal');
+      const batchEntryModal = document.getElementById('batchEntryModal');
+      const batchEntryForm = document.getElementById('batchEntryForm');
+      const specsModal = document.getElementById('specsModal');
+      const cloudStatusDot = document.getElementById('cloudStatusDot');
+      const cloudStatusText = document.getElementById('cloudStatusText');
+
+      // --- Cloud Sync Configuration State ---
+      let cloudConfig = {
+        dbUrl: '',
+        syncKey: 'camry_2011_default'
+      };
+      let isSyncing = false;
+
+      function loadCloudConfig() {
+        try {
+          const raw = localStorage.getItem(CLOUD_CONFIG_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            cloudConfig = {
+              dbUrl: (parsed.dbUrl || '').trim().replace(/\/+$/, ''),
+              syncKey: (parsed.syncKey || 'camry_2011_default').trim()
+            };
+          }
+        } catch (e) {
+          cloudConfig = { dbUrl: '', syncKey: 'camry_2011_default' };
+        }
+        updateCloudStatusUI(cloudConfig.dbUrl ? 'connected' : 'local');
+      }
+
+      function saveCloudConfig() {
+        localStorage.setItem(CLOUD_CONFIG_KEY, JSON.stringify(cloudConfig));
+      }
+
+      // Recommended base mileage intervals (km) + AI Spec-Aware Rules (Feature 1)
+      const SERVICE_INTERVALS_KM = {
+        'core-oil-engine': 10000,
+        'core-oil-air': 20000,
+        'core-oil-cabin': 15000,
+        'core-oil-fuel': 80000,
+        'core-eng-tranny-oil': 60000,
+        'core-eng-belt': 80000,
+        'core-eng-plugs': 80000,
+        'core-brk-pads': 45000,
+        'core-brk-rotors': 90000,
+        'core-brk-tires': 65000,
+        'core-brk-fluid': 50000,
+        'core-sus-shocks': 100000,
+        'core-sus-align': 25000,
+        'core-elc-bat': 50000,
+        'core-ac-thermo': 80000,
+        'core-ac-freon': 60000
+      };
+
+      // Smart AI Lifespan & Inspection Estimator based on Part Type / Sub-option / Brand
+      function getSmartExpectedInterval(partId, subPart = '', brand = '') {
+        const text = `${subPart} ${brand}`.toLowerCase();
+
+        // 1. البواجي (Spark Plugs)
+        if (partId === 'core-eng-plugs') {
+          if (text.includes('ليزر') || text.includes('laser')) {
+            return { km: 100000, action: 'تغيير', reason: 'بواجي ليزر إيريديوم تدوم حتى 100,000 كم' };
+          }
+          if (text.includes('إيريديوم') || text.includes('iridium')) {
+            return { km: 80000, action: 'تغيير', reason: 'بواجي إيريديوم عمرها الافتراضي 80,000 كم' };
+          }
+          if (text.includes('بلاتينيوم') || text.includes('platinum')) {
+            return { km: 60000, action: 'تغيير', reason: 'بواجي بلاتينيوم عمرها الافتراضي 60,000 كم' };
+          }
+          if (text.includes('نحاس') || text.includes('عادي') || text.includes('copper')) {
+            return { km: 20000, action: 'تغيير', reason: 'بواجي النحاس تتطلب التغيير كل 20,000 كم' };
+          }
+        }
+
+        // 2. زيت المكينة (Engine Oil)
+        if (partId === 'core-oil-engine') {
+          if (text.includes('5w30') || text.includes('0w20') || text.includes('تخليقي')) {
+            return { km: 10000, action: 'تغيير', reason: 'زيت تخليقي بالكامل يُغيّر كل 10,000 كم (أو 8,000 كم بالصيف)' };
+          }
+          if (text.includes('10w30') || text.includes('20w50')) {
+            return { km: 5000, action: 'تغيير', reason: 'الزيت المعدني / شبه التخليقي يُغيّر كل 5,000 كم' };
+          }
+        }
+
+        // 3. فحمات الفرامل (Brake Pads)
+        if (partId === 'core-brk-pads') {
+          if (text.includes('سيراميك')) {
+            return { km: 55000, action: 'تشييك / تغيير', reason: 'فحمات السيراميك عمرها المتوقع 55,000 كم' };
+          }
+          if (text.includes('وكالة')) {
+            return { km: 40000, action: 'تشييك / تغيير', reason: 'فحمات الوكالة يُنصح بتشييكها عند 40,000 كم' };
+          }
+        }
+
+        // 4. زيت القير (Transmission Fluid)
+        if (partId === 'core-eng-tranny-oil') {
+          if (text.includes('جزئي')) {
+            return { km: 40000, action: 'تغيير', reason: 'التغيير الجزئي لزيت القير يُكرر كل 40,000 كم' };
+          }
+          return { km: 60000, action: 'تغيير', reason: 'زيت قير تويوتا WS مع الفلتر يُغيّر كل 60,000 كم' };
+        }
+
+        // 5. الكفرات (Tires)
+        if (partId === 'core-brk-tires') {
+          if (text.includes('ترصيص')) {
+            return { km: 15000, action: 'تشييك وتدوير', reason: 'يُنصح بتدوير وترصيص الكفرات كل 15,000 كم' };
+          }
+          return { km: 65000, action: 'تغيير', reason: 'العمر الآمن للكفرات 65,000 كم أو سنتين ونصف' };
+        }
+
+        // 6. المساعدات (Shocks)
+        if (partId === 'core-sus-shocks') {
+          return { km: 100000, action: 'تشييك', reason: 'يُنصح بفحص المساعدات بعد 100,000 كم' };
+        }
+
+        // Default fallback from map
+        const baseKm = SERVICE_INTERVALS_KM[partId];
+        if (baseKm) {
+          return { km: baseKm, action: 'تشييك / تغيير', reason: `المسافة الموصى بها للصيانة الدورية: كل ${formatNumber(baseKm)} كم` };
+        }
+        return null;
+      }
+
+      // --- Core Helper Functions (Theme, Formatting, Toasts) ---
+      function initTheme() {
+        const savedTheme = localStorage.getItem(THEME_KEY);
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+          htmlEl.classList.add('dark');
+        } else {
+          htmlEl.classList.remove('dark');
+        }
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        const isDark = htmlEl.classList.toggle('dark');
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      });
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatNumber(num) {
+        const n = Number(num) || 0;
+        return n.toLocaleString('en-US', { maximumFractionDigits: 2 });
+      }
+
+      function getTodayISO() {
+        const d = new Date();
+        const yyyy = d.getFullYear();
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return `${yyyy}-${mm}-${dd}`;
+      }
+
+      function formatOrdinalArabic(n) {
+        const ordinals = [
+          '', 'التغيير الأول', 'التغيير الثاني', 'التغيير الثالث', 'التغيير الرابع',
+          'التغيير الخامس', 'التغيير السادس', 'التغيير السابع', 'التغيير الثامن',
+          'التغيير التاسع', 'التغيير العاشر'
+        ];
+        return ordinals[n] || `التغيير رقم (${n})`;
+      }
+
+      function showToast(message, type = 'success') {
+        const colors = {
+          success: 'bg-slate-900 dark:bg-emerald-600 text-white border-slate-800 dark:border-emerald-500',
+          warning: 'bg-amber-600 text-white border-amber-500',
+          error: 'bg-rose-600 text-white border-rose-500'
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type] || colors.success}`;
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3200);
+      }
+
+      // --- Fixed Core Camry 2011 Parts Blueprint (Clean Names + Detailed Sub-Options Inside Modal) ---
+      const FIXED_CAMRY_PARTS = [
+        // 1. نظام التعليق والتوجيه (عضلات)
+        {
+          id: 'core-sus-shocks',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'المساعدات',
+          unitType: 'طقم',
+          subOptions: [
+            'طقم مساعدات أمامية (يمين ويسار)',
+            'طقم مساعدات خلفية (يمين ويسار)',
+            'طقم مساعدات كاملة (4 أمامي وخلفي)'
+          ]
+        },
+        {
+          id: 'core-sus-springs',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'اليايات (السبرنقات)',
+          unitType: 'طقم كامل',
+          subOptions: [
+            'طقم يايات كاملة (4 قطع للتوازن)',
+            'طقم يايات أمامية (يمين ويسار)',
+            'طقم يايات خلفية (يمين ويسار)'
+          ]
+        },
+        {
+          id: 'core-sus-mounts',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'كراسي المساعدات',
+          unitType: 'طقم',
+          subOptions: [
+            'طقم كراسي مساعدات أمامية (يمين ويسار)',
+            'طقم كراسي مساعدات خلفية (يمين ويسار)',
+            'طقم كراسي مساعدات كاملة (4 قطع)'
+          ]
+        },
+        {
+          id: 'core-sus-arms',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'المقصات الأمامية',
+          unitType: 'يمين / يسار / طقم',
+          subOptions: [
+            'طقم مقصات أمامية (يمين ويسار)',
+            'مقص أمامي سفلي - يمين',
+            'مقص أمامي سفلي - يسار',
+            'جلد مقصات أمامية (كبس)'
+          ]
+        },
+        {
+          id: 'core-sus-balljoints',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'ركب المقصات',
+          unitType: 'يمين / يسار / طقم',
+          subOptions: [
+            'طقم ركب مقصات (يمين ويسار)',
+            'ركبة مقص - يمين',
+            'ركبة مقص - يسار'
+          ]
+        },
+        {
+          id: 'core-sus-links',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'مسامير التوازن',
+          unitType: 'يمين / يسار / طقم',
+          subOptions: [
+            'طقم مسامير توازن أمامية (يمين ويسار)',
+            'مسمار توازن أمامي - يمين',
+            'مسمار توازن أمامي - يسار',
+            'طقم مسامير توازن خلفية (يمين ويسار)',
+            'مسمار توازن خلفي - يمين',
+            'مسمار توازن خلفي - يسار'
+          ]
+        },
+        {
+          id: 'core-sus-swaybush',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'جلد عمود التوازن',
+          unitType: 'طقم',
+          subOptions: [
+            'طقم جلد عمود توازن أمامي (يمين ويسار)',
+            'طقم جلد عمود توازن خلفي (يمين ويسار)',
+            'طقم جلد عمود توازن كامل (أمامي وخلفي)'
+          ]
+        },
+        {
+          id: 'core-sus-tierods',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'أذرعة الدركسون',
+          unitType: 'يمين / يسار / طقم',
+          subOptions: [
+            'طقم أذرعة خارجية (يمين ويسار)',
+            'ذراع دركسون خارجي - يمين',
+            'ذراع دركسون خارجي - يسار',
+            'طقم أذرعة داخلية (يمين ويسار)',
+            'ذراع دركسون داخلي - يمين',
+            'ذراع دركسون داخلي - يسار',
+            'طقم أذرعة كامل (داخلي وخارجي يمين ويسار)'
+          ]
+        },
+        {
+          id: 'core-sus-bearings',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'الرمان بلي (الفلنجات)',
+          unitType: 'يمين / يسار / طقم',
+          subOptions: [
+            'رمان بلي (فلنجة) أمامي - يمين',
+            'رمان بلي (فلنجة) أمامي - يسار',
+            'طقم رمان بلي أمامي (يمين ويسار)',
+            'رمان بلي (فلنجة) خلفي - يمين',
+            'رمان بلي (فلنجة) خلفي - يسار',
+            'طقم رمان بلي خلفي (يمين ويسار)'
+          ]
+        },
+        {
+          id: 'core-sus-rack',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'دودة الدركسون',
+          unitType: 'منفرد',
+          subOptions: [
+            'دودة دركسون كاملة',
+            'إصلاح وجلد دودة دركسون',
+            'طرمبة دركسون (علبة باور)'
+          ]
+        },
+        {
+          id: 'core-sus-align',
+          category: 'نظام التعليق والتوجيه (عضلات)',
+          name: 'ميزان الأذرعة والمقصات',
+          unitType: 'خدمة',
+          subOptions: [
+            'ميزان أذرعة أمامي إلكتروني',
+            'ميزان شامل أمامي وخلفي'
+          ]
+        },
+
+        // 2. المكينة والقير ونقل الحركة
+        {
+          id: 'core-eng-mounts',
+          category: 'المكينة والقير ونقل الحركة',
+          name: 'كراسي المكينة والقير',
+          unitType: 'متعدد / طقم',
+          subOptions: [
+            'طقم كراسي مكينة وقير كاملة (4 كراسي)',
+            'كرسي مكينة علوي (عظمة) - يمين',
+            'كرسي مكينة أمامي',
+            'كرسي مكينة خلفي',
+            'كرسي قير - يسار'
+          ]
+        },
+        {
+          id: 'core-eng-axles',
+          category: 'المكينة والقير ونقل الحركة',
+          name: 'العكوس الأمامية',
+          unitType: 'يمين / يسار / طقم',
+          subOptions: [
+            'عكس أمامي كامل - يمين (الطويل)',
+            'عكس أمامي كامل - يسار (القصير)',
+            'طقم عكوس أمامية كاملة (يمين ويسار)',
+            'رأس عكس خارجي - يمين',
+            'رأس عكس خارجي - يسار',
+            'جلدة عكس - يمين',
+            'جلدة عكس - يسار'
+          ]
+        },
+        {
+          id: 'core-eng-tranny-oil',
+          category: 'المكينة والقير ونقل الحركة',
+          name: 'زيت القير والفلتر',
+          unitType: 'طقم صيانة',
+          subOptions: [
+            'زيت قير تويوتا WS + فلتر قير + وجه كرتير',
+            'زيت قير تويوتا WS فقط (تغيير جزئي)'
+          ]
+        },
+        {
+          id: 'core-eng-belt',
+          category: 'المكينة والقير ونقل الحركة',
+          name: 'سير المكينة والشداد',
+          unitType: 'منفرد / طقم',
+          subOptions: [
+            'سير مكينة خارجي فقط',
+            'شداد سير المكينة + بكرة',
+            'طقم كامل (سير مكينة + شداد + بكرات)'
+          ]
+        },
+        {
+          id: 'core-eng-plugs',
+          category: 'المكينة والقير ونقل الحركة',
+          name: 'البواجي',
+          unitType: 'طقم (4 حبات)',
+          subOptions: [
+            'بواجي إيريديوم (Iridium)',
+            'بواجي ليزر إيريديوم (Laser Iridium)',
+            'بواجي بلاتينيوم (Platinum)',
+            'بواجي نحاس عادي (Copper)'
+          ]
+        },
+        {
+          id: 'core-eng-coils',
+          category: 'المكينة والقير ونقل الحركة',
+          name: 'كويلات الإشعال',
+          unitType: 'منفرد / طقم',
+          subOptions: [
+            'طقم كويلات كاملة (4 حبات)',
+            'كويل واحد (سلندر 1)',
+            'كويل واحد (سلندر 2)',
+            'كويل واحد (سلندر 3)',
+            'كويل واحد (سلندر 4)'
+          ]
+        },
+        {
+          id: 'core-eng-valvecover',
+          category: 'المكينة والقير ونقل الحركة',
+          name: 'وجه غطاء البلوف',
+          unitType: 'منفرد',
+          subOptions: [
+            'وجه غطاء بلوف كامل مع ربلات البواجي',
+            'وجه غطاء بلوف فقط'
+          ]
+        },
+        {
+          id: 'core-eng-throttle',
+          category: 'المكينة والقير ونقل الحركة',
+          name: 'بوابة الهواء وحساس الهواء',
+          unitType: 'خدمة / قطعة',
+          subOptions: [
+            'تنظيف بوابة الهواء (ثروتل) وحساس الهواء + برمجة',
+            'تغيير حساس الهواء (MAF Sensor)'
+          ]
+        },
+
+        // 3. الفرامل والكفرات
+        {
+          id: 'core-brk-pads',
+          category: 'الفرامل والكفرات',
+          name: 'فحمات الفرامل',
+          unitType: 'طقم',
+          subOptions: [
+            'طقم فحمات أمامية (وكالة)',
+            'طقم فحمات أمامية (سيراميك)',
+            'طقم فحمات خلفية (وكالة)',
+            'طقم فحمات خلفية (سيراميك)',
+            'طقم فحمات كاملة (أمامي وخلفي)'
+          ]
+        },
+        {
+          id: 'core-brk-rotors',
+          category: 'الفرامل والكفرات',
+          name: 'هوبات الفرامل',
+          unitType: 'طقم',
+          subOptions: [
+            'طقم هوبات أمامية (تغيير جديد)',
+            'طقم هوبات خلفية (تغيير جديد)',
+            'خرط هوبات أمامية',
+            'خرط هوبات خلفية',
+            'طقم هوبات كاملة (أمامي وخلفي)'
+          ]
+        },
+        {
+          id: 'core-brk-tires',
+          category: 'الفرامل والكفرات',
+          name: 'الكفرات',
+          unitType: 'طقم / زوج',
+          subOptions: [
+            'طقم كفرات كاملة (4 كفرات) + ترصيص',
+            'كفرين أمامية + ترصيص',
+            'كفرين خلفية + ترصيص',
+            'ترصيص أرضي / ليزر للكفرات'
+          ]
+        },
+        {
+          id: 'core-brk-fluid',
+          category: 'الفرامل والكفرات',
+          name: 'زيت الفرامل',
+          unitType: 'خدمة',
+          subOptions: [
+            'زيت فرامل DOT 3 (تغيير وتنسيم كامل)',
+            'زيت فرامل DOT 4 (تغيير وتنسيم كامل)'
+          ]
+        },
+
+        // 4. زيوت وفلاتر وصيانة دورية
+        {
+          id: 'core-oil-engine',
+          category: 'زيوت وفلاتر وصيانة دورية',
+          name: 'زيت المكينة والسيفون',
+          unitType: 'صيانة دورية',
+          subOptions: [
+            'زيت تخليقي بالكامل 5W30 + سيفون أصلي',
+            'زيت تخليقي بالكامل 0W20 + سيفون أصلي',
+            'زيت 10W30 + سيفون أصلي',
+            'زيت 20W50 + سيفون أصلي'
+          ]
+        },
+        {
+          id: 'core-oil-air',
+          category: 'زيوت وفلاتر وصيانة دورية',
+          name: 'فلتر هواء المكينة',
+          unitType: 'منفرد',
+          subOptions: [
+            'فلتر هواء أصلي',
+            'فلتر هواء بديل / رياضي'
+          ]
+        },
+        {
+          id: 'core-oil-cabin',
+          category: 'زيوت وفلاتر وصيانة دورية',
+          name: 'فلتر المكيف',
+          unitType: 'منفرد',
+          subOptions: [
+            'فلتر مكيف عادي',
+            'فلتر مكيف كربوني (منقي للروائح)'
+          ]
+        },
+        {
+          id: 'core-oil-fuel',
+          category: 'زيوت وفلاتر وصيانة دورية',
+          name: 'صفاية وطرمبة البنزين',
+          unitType: 'منفرد / طقم',
+          subOptions: [
+            'صفاية بنزين داخل التانكي فقط',
+            'طرمبة بنزين كاملة مع الصفاية والعوامة'
+          ]
+        },
+        {
+          id: 'core-oil-wipers',
+          category: 'زيوت وفلاتر وصيانة دورية',
+          name: 'مساحات الزجاج',
+          unitType: 'طقم',
+          subOptions: [
+            'طقم ربلات مساحات أمامية',
+            'طقم مساحات كاملة (يمين ويسار)'
+          ]
+        },
+
+        // 5. التبريد والتكييف
+        {
+          id: 'core-ac-comp',
+          category: 'التبريد والتكييف',
+          name: 'كمبروسر المكيف',
+          unitType: 'منفرد',
+          subOptions: [
+            'كمبروسر مكيف جديد',
+            'بلف كمبروسر المكيف فقط'
+          ]
+        },
+        {
+          id: 'core-ac-cond',
+          category: 'التبريد والتكييف',
+          name: 'رديتر المكيف وثلاجة المكيف',
+          unitType: 'طقم / منفرد',
+          subOptions: [
+            'رديتر مكيف (مكثف) + بلف ثلاجة',
+            'رديتر مكيف (مكثف) فقط',
+            'ثلاجة مكيف داخلية + بلف'
+          ]
+        },
+        {
+          id: 'core-ac-freon',
+          category: 'التبريد والتكييف',
+          name: 'فريون المكيف',
+          unitType: 'خدمة',
+          subOptions: [
+            'تعبئة فريون أمريكي R134a + زيت كمبروسر',
+            'تنظيف دائرة التكييف وتعبئة فريون'
+          ]
+        },
+        {
+          id: 'core-ac-rad',
+          category: 'التبريد والتكييف',
+          name: 'رديتر المكينة',
+          unitType: 'منفرد',
+          subOptions: [
+            'رديتر ماء المكينة كامل',
+            'غطاء رديتر أصلي',
+            'ليات رديتر (علوي وسفلي)'
+          ]
+        },
+        {
+          id: 'core-ac-pump',
+          category: 'التبريد والتكييف',
+          name: 'طرمبة الماء',
+          unitType: 'منفرد'
+        },
+        {
+          id: 'core-ac-thermo',
+          category: 'التبريد والتكييف',
+          name: 'بلف الحرارة وماء الرديتر',
+          unitType: 'طقم / منفرد',
+          subOptions: [
+            'بلف حرارة (ثرموستات) + ماء رديتر تويوتا الوردي',
+            'تغيير ماء رديتر تويوتا الوردي فقط',
+            'بلف حرارة (ثرموستات) فقط'
+          ]
+        },
+
+        // 6. الكهرباء والحساسات
+        {
+          id: 'core-elc-bat',
+          category: 'الكهرباء والحساسات',
+          name: 'البطارية',
+          unitType: 'منفرد',
+          subOptions: [
+            'بطارية 70 أمبير',
+            'بطارية 65 أمبير',
+            'بطارية 80 أمبير'
+          ]
+        },
+        {
+          id: 'core-elc-alt',
+          category: 'الكهرباء والحساسات',
+          name: 'الدينمو',
+          unitType: 'منفرد',
+          subOptions: [
+            'دينمو شحن كامل',
+            'إصلاح وفحمات دينمو'
+          ]
+        },
+        {
+          id: 'core-elc-start',
+          category: 'الكهرباء والحساسات',
+          name: 'السلف',
+          unitType: 'منفرد',
+          subOptions: [
+            'سلف تشغيل كامل',
+            'إصلاح وفحمات سلف'
+          ]
+        },
+        {
+          id: 'core-elc-o2',
+          category: 'الكهرباء والحساسات',
+          name: 'حساسات الشكمان',
+          unitType: 'علوي / سفلي',
+          subOptions: [
+            'حساس شكمان علوي (بنك 1)',
+            'حساس شكمان سفلي (بنك 2)',
+            'طقم حساسين شكمان (علوي وسفلي)'
+          ]
+        },
+        {
+          id: 'core-elc-lights',
+          category: 'الكهرباء والحساسات',
+          name: 'الأنوار واللمبات',
+          unitType: 'طقم',
+          subOptions: [
+            'طقم لمبات واطي (LED / زينون / هالوجين)',
+            'طقم لمبات عالي',
+            'طقم لمبات كشافات الضباب',
+            'تغيير شمعات أمامية كاملة (يمين ويسار)'
+          ]
+        },
+
+        // 7. البودي والعزل والداخلية
+        {
+          id: 'core-bdy-splash',
+          category: 'البودي والعزل والداخلية',
+          name: 'صاجة أسفل المكينة',
+          unitType: 'منفرد',
+          subOptions: [
+            'صاجة حماية أسفل المكينة كاملة (يمين ويسار)',
+            'صاجة أسفل المكينة - يمين',
+            'صاجة أسفل المكينة - يسار'
+          ]
+        },
+        {
+          id: 'core-bdy-fender',
+          category: 'البودي والعزل والداخلية',
+          name: 'بطانات الرفارف',
+          unitType: 'يمين / يسار / طقم',
+          subOptions: [
+            'طقم بطانات رفارف أمامية (يمين ويسار)',
+            'بطانة رفرف أمامي - يمين',
+            'بطانة رفرف أمامي - يسار'
+          ]
+        },
+        {
+          id: 'core-bdy-seals',
+          category: 'البودي والعزل والداخلية',
+          name: 'ربلات الأبواب والعزل',
+          unitType: 'طقم',
+          subOptions: [
+            'طقم ربلات أبواب كاملة (4 أبواب)',
+            'ربلة باب السائق',
+            'ربلة الشنطة الخلفية'
+          ]
+        }
+      ];
+
+      const CATEGORIES_LIST = [
+        { id: 'الكل', label: 'جميع الأقسام' },
+        { id: 'نظام التعليق والتوجيه (عضلات)', label: 'التعليق والتوجيه' },
+        { id: 'المكينة والقير ونقل الحركة', label: 'المكينة والقير' },
+        { id: 'الفرامل والكفرات', label: 'الفرامل والكفرات' },
+        { id: 'زيوت وفلاتر وصيانة دورية', label: 'زيوت وفلاتر' },
+        { id: 'التبريد والتكييف', label: 'التبريد والتكييف' },
+        { id: 'الكهرباء والحساسات', label: 'الكهرباء والحساسات' },
+        { id: 'البودي والعزل والداخلية', label: 'البودي والعزل' },
+        { id: 'قائمة خاصة', label: 'قائمة خاصة' }
+      ];
+
+      // --- Application State ---
+      let appState = {
+        partLogs: {},
+        specialItems: [],
+        currentOdometer: 0,
+        opsSinceLastBackup: 0
+      };
+
+      let selectedCategory = 'الكل';
+      let selectedYearFilter = 'all';
+      let searchQuery = '';
+      let statusFilter = 'all';
+      let collapsedSections = {};
+      let confirmCallback = null;
+      let deferredInstallPrompt = null;
+      let currentReceiptBase64 = '';
+      let showAnalyticsPanel = false;
+      let reminderDismissedThisSession = false;
+
+      function getCloudEndpoint() {
+        if (!cloudConfig.dbUrl) return '';
+        const folder = cloudConfig.syncKey || 'camry_2011_default';
+        return `${cloudConfig.dbUrl}/camry_records/${encodeURIComponent(folder)}.json`;
+      }
+
+      function updateCloudStatusUI(status) {
+        const disconnectBtn = document.getElementById('disconnectCloudBtn');
+        const syncNowBtn = document.getElementById('manualSyncNowBtn');
+        const hasCloud = Boolean(cloudConfig.dbUrl);
+
+        if (disconnectBtn) disconnectBtn.classList.toggle('hidden', !hasCloud);
+        if (syncNowBtn) syncNowBtn.classList.toggle('hidden', !hasCloud);
+
+        if (!hasCloud || status === 'local') {
+          cloudStatusDot.className = 'w-2 h-2 rounded-full bg-slate-400 shrink-0';
+          cloudStatusText.textContent = 'سحابي';
+        } else if (status === 'syncing') {
+          cloudStatusDot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+          cloudStatusText.textContent = 'مزامنة...';
+        } else if (status === 'connected') {
+          cloudStatusDot.className = 'w-2 h-2 rounded-full bg-emerald-500 shrink-0';
+          cloudStatusText.textContent = 'متصل';
+        } else if (status === 'error') {
+          cloudStatusDot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0';
+          cloudStatusText.textContent = 'غير متصل';
+        }
+      }
+
+      async function pushStateToCloud(silent = true) {
+        const endpoint = getCloudEndpoint();
+        if (!endpoint || isSyncing) return;
+        isSyncing = true;
+        updateCloudStatusUI('syncing');
+        try {
+          const payload = {
+            updatedAt: Date.now(),
+            partLogs: appState.partLogs,
+            specialItems: appState.specialItems,
+            currentOdometer: appState.currentOdometer
+          };
+          const res = await fetch(endpoint, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error('Cloud write failed');
+          localStorage.setItem(STORAGE_KEY + '_updatedAt', String(payload.updatedAt));
+          updateCloudStatusUI('connected');
+          if (!silent) showToast('تم رفع ومزامنة بياناتك مع السحابة بنجاح');
+        } catch (err) {
+          updateCloudStatusUI('error');
+          if (!silent) showToast('تعذر الاتصال بالسحابة حالياً، البيانات محفوظة محلياً', 'warning');
+        } finally {
+          isSyncing = false;
+        }
+      }
+
+      async function pullStateFromCloud(silent = true) {
+        const endpoint = getCloudEndpoint();
+        if (!endpoint) return;
+        updateCloudStatusUI('syncing');
+        try {
+          const res = await fetch(endpoint, { method: 'GET' });
+          if (!res.ok) throw new Error('Cloud read failed');
+          const remoteData = await res.json();
+          const localUpdatedAt = Number(localStorage.getItem(STORAGE_KEY + '_updatedAt') || 0);
+
+          if (remoteData && typeof remoteData === 'object' && remoteData.partLogs) {
+            const remoteUpdatedAt = Number(remoteData.updatedAt || 0);
+            if (remoteUpdatedAt >= localUpdatedAt) {
+              appState = {
+                partLogs: remoteData.partLogs || {},
+                specialItems: Array.isArray(remoteData.specialItems) ? remoteData.specialItems : [],
+                currentOdometer: Number(remoteData.currentOdometer) || appState.currentOdometer || 0,
+                opsSinceLastBackup: appState.opsSinceLastBackup || 0
+              };
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+              localStorage.setItem(STORAGE_KEY + '_updatedAt', String(remoteUpdatedAt));
+              renderApp();
+              if (!silent) showToast('تم تحديث البيانات من السحابة');
+            } else {
+              await pushStateToCloud(silent);
+            }
+          } else {
+            await pushStateToCloud(silent);
+          }
+          updateCloudStatusUI('connected');
+        } catch (err) {
+          updateCloudStatusUI('error');
+          if (!silent) showToast('تعذر جلب البيانات من السحابة، تحقق من الرابط أو الإنترنت', 'warning');
+        }
+      }
+
+      window.openCloudModal = function () {
+        document.getElementById('firebaseDbUrlInput').value = cloudConfig.dbUrl || '';
+        document.getElementById('firebaseSecretKeyInput').value = cloudConfig.syncKey || '';
+        updateCloudStatusUI(cloudConfig.dbUrl ? 'connected' : 'local');
+        cloudSyncModal.classList.remove('hidden');
+        cloudSyncModal.classList.add('flex');
+      };
+
+      window.closeCloudModal = function () {
+        cloudSyncModal.classList.add('hidden');
+        cloudSyncModal.classList.remove('flex');
+      };
+
+      document.getElementById('openCloudModalBtn').addEventListener('click', openCloudModal);
+
+      document.getElementById('cloudConfigForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const urlVal = document.getElementById('firebaseDbUrlInput').value.trim().replace(/\/+$/, '');
+        const keyVal = document.getElementById('firebaseSecretKeyInput').value.trim().replace(/[^a-zA-Z0-9_-]/g, '_') || 'camry_2011_default';
+        if (!urlVal) {
+          showToast('يرجى إدخال رابط قاعدة بيانات Firebase أولاً', 'warning');
+          return;
+        }
+        cloudConfig = { dbUrl: urlVal, syncKey: keyVal };
+        saveCloudConfig();
+        closeCloudModal();
+        await pullStateFromCloud(false);
+      });
+
+      document.getElementById('manualSyncNowBtn').addEventListener('click', async () => {
+        await pullStateFromCloud(false);
+      });
+
+      document.getElementById('disconnectCloudBtn').addEventListener('click', () => {
+        cloudConfig = { dbUrl: '', syncKey: 'camry_2011_default' };
+        localStorage.removeItem(CLOUD_CONFIG_KEY);
+        updateCloudStatusUI('local');
+        closeCloudModal();
+        showToast('تم فصل المزامنة السحابية والعودة للوضع المحلي');
+      });
+
+      window.addEventListener('online', () => {
+        if (cloudConfig.dbUrl) pushStateToCloud(true);
+      });
+
+      // --- State Persistence & Sample Data ---
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+          localStorage.setItem(STORAGE_KEY + '_updatedAt', String(Date.now()));
+          checkBackupReminderBanner();
+          if (cloudConfig.dbUrl) {
+            pushStateToCloud(true);
+          }
+        } catch (e) {
+          showToast('تعذر حفظ البيانات في ذاكرة المتصفح (قد تكون مساحة الصور ممتلئة)', 'error');
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            appState = {
+              partLogs: parsed.partLogs && typeof parsed.partLogs === 'object' ? parsed.partLogs : {},
+              specialItems: Array.isArray(parsed.specialItems) ? parsed.specialItems : [],
+              currentOdometer: Number(parsed.currentOdometer) || 0,
+              opsSinceLastBackup: Number(parsed.opsSinceLastBackup) || 0
+            };
+          } else if (!localStorage.getItem(SAMPLE_FLAG_KEY)) {
+            seedSampleData();
+          }
+        } catch (e) {
+          appState = { partLogs: {}, specialItems: [], currentOdometer: 0, opsSinceLastBackup: 0 };
+        }
+        checkSampleDataBanner();
+        checkBackupReminderBanner();
+      }
+
+      function checkBackupReminderBanner() {
+        const count = Number(appState.opsSinceLastBackup) || 0;
+        const shouldShow = count >= 5 && !reminderDismissedThisSession;
+        if (shouldShow) {
+          document.getElementById('unsavedOpsCountText').textContent = count;
+        }
+        backupReminderBanner.classList.toggle('hidden', !shouldShow);
+      }
+
+      document.getElementById('dismissBackupReminderBtn').addEventListener('click', () => {
+        reminderDismissedThisSession = true;
+        backupReminderBanner.classList.add('hidden');
+      });
+
+      document.getElementById('quickBackupNowBtn').addEventListener('click', () => {
+        document.getElementById('exportJsonBtn').click();
+      });
+
+      function seedSampleData() {
+        appState = {
+          currentOdometer: 254500,
+          opsSinceLastBackup: 0,
+          partLogs: {
+            'core-sus-shocks': [
+              {
+                id: 'sample-1',
+                isSample: true,
+                subPart: 'طقم مساعدات أمامية (يمين ويسار)',
+                date: '2025-11-15',
+                odometer: 242000,
+                partPrice: 680,
+                laborPrice: 180,
+                partBrand: 'ياباني KYB',
+                workshop: 'ميزان العضيب',
+                warrantyDue: 'ضمان 6 شهور',
+                notes: 'تغيير طقم مساعدات أمامي كامل مع الوزن',
+                receiptImg: ''
+              }
+            ],
+            'core-oil-engine': [
+              {
+                id: 'sample-2',
+                isSample: true,
+                subPart: 'زيت تخليقي بالكامل 5W30 + سيفون أصلي',
+                date: '2026-02-10',
+                odometer: 250000,
+                partPrice: 155,
+                laborPrice: 20,
+                partBrand: 'وكالة تويوتا (أصلي)',
+                workshop: 'بترومين إكسبريس',
+                warrantyDue: 'التغيير القادم عند 255,000 كم',
+                notes: '',
+                receiptImg: ''
+              }
+            ]
+          },
+          specialItems: []
+        };
+        localStorage.setItem(SAMPLE_FLAG_KEY, '1');
+        saveState();
+      }
+
+      function checkSampleDataBanner() {
+        let hasSample = false;
+        Object.values(appState.partLogs).forEach(logs => {
+          if (Array.isArray(logs) && logs.some(l => l.isSample)) hasSample = true;
+        });
+        sampleDataBanner.classList.toggle('hidden', !hasSample);
+      }
+
+      document.getElementById('clearSampleBtn').addEventListener('click', () => {
+        Object.keys(appState.partLogs).forEach(partId => {
+          appState.partLogs[partId] = appState.partLogs[partId].filter(l => !l.isSample);
+          if (appState.partLogs[partId].length === 0) delete appState.partLogs[partId];
+        });
+        saveState();
+        renderApp();
+        showToast('تم مسح البيانات التجريبية بنجاح');
+      });
+
+      function getAllMasterParts() {
+        return [...FIXED_CAMRY_PARTS, ...appState.specialItems];
+      }
+
+      function getSortedLogsForPart(partId) {
+        const logs = appState.partLogs[partId];
+        if (!Array.isArray(logs)) return [];
+        return [...logs].sort((a, b) => (a.date || '').localeCompare(b.date || ''));
+      }
+
+      function getCategoryMeta(catId) {
+        return CATEGORIES_LIST.find(c => c.id === catId) || { id: catId, label: catId };
+      }
+
+      function getFilteredParts() {
+        const q = searchQuery.trim().toLowerCase();
+        return getAllMasterParts().filter(part => {
+          if (selectedCategory !== 'الكل' && part.category !== selectedCategory) return false;
+          const logs = appState.partLogs[part.id] || [];
+          if (statusFilter === 'changed' && logs.length === 0) return false;
+          if (statusFilter === 'unchanged' && logs.length > 0) return false;
+          if (q) {
+            const inName = (part.name || '').toLowerCase().includes(q);
+            const inCat = (part.category || '').toLowerCase().includes(q);
+            const inSubs = Array.isArray(part.subOptions) && part.subOptions.some(s => s.toLowerCase().includes(q));
+            const inLogs = logs.some(l =>
+              (l.subPart || '').toLowerCase().includes(q) ||
+              (l.partBrand || '').toLowerCase().includes(q) ||
+              (l.workshop || '').toLowerCase().includes(q) ||
+              (l.notes || '').toLowerCase().includes(q)
+            );
+            if (!inName && !inCat && !inSubs && !inLogs) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderCategoryPills() {
+        const allParts = getAllMasterParts();
+        categoryFilterBar.innerHTML = CATEGORIES_LIST.map(cat => {
+          const isActive = selectedCategory === cat.id;
+          const count = cat.id === 'الكل'
+            ? allParts.length
+            : allParts.filter(p => p.category === cat.id).length;
+
+          return `
+            <button type="button" onclick="selectCategoryFilter('${escapeHtml(cat.id)}')" class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer shrink-0 lg:w-full ${
+              isActive
+                ? 'bg-slate-900 dark:bg-blue-600 text-white shadow-xs'
+                : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+            }">
+              <span>${escapeHtml(cat.label)}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold ${
+                isActive
+                  ? 'bg-white/20 text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400'
+              }">${count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      window.selectCategoryFilter = function (catId) {
+        selectedCategory = catId;
+        renderApp();
+      };
+
+      // --- Update Summary Dashboard, Year Filter, Analytics & Smart Alerts ---
+      function updateDashboardStats() {
+        let totalPartsCost = 0;
+        let totalLaborCost = 0;
+        let totalOperations = 0;
+        let maxLoggedOdometer = 0;
+        let latestDate = '';
+        const yearsSet = new Set();
+
+        Object.values(appState.partLogs).forEach(logs => {
+          if (!Array.isArray(logs)) return;
+          logs.forEach(log => {
+            const odo = Number(log.odometer) || 0;
+            if (odo > maxLoggedOdometer) maxLoggedOdometer = odo;
+            if (log.date) {
+              if (log.date > latestDate) latestDate = log.date;
+              const yr = log.date.slice(0, 4);
+              if (/^\d{4}$/.test(yr)) yearsSet.add(yr);
+            }
+
+            if (selectedYearFilter !== 'all' && (!log.date || !log.date.startsWith(selectedYearFilter))) {
+              return;
+            }
+
+            totalPartsCost += Number(log.partPrice) || 0;
+            totalLaborCost += Number(log.laborPrice) || 0;
+            totalOperations += 1;
+          });
+        });
+
+        // Populate Year Filter Dropdown dynamically
+        const sortedYears = Array.from(yearsSet).sort((a, b) => b.localeCompare(a));
+        const currentYearOptions = ['<option value="all">كل السنوات</option>']
+          .concat(sortedYears.map(y => `<option value="${y}" ${selectedYearFilter === y ? 'selected' : ''}>سنة ${y}</option>`))
+          .join('');
+        if (yearFilterSelect.innerHTML !== currentYearOptions) {
+          yearFilterSelect.innerHTML = currentYearOptions;
+        }
+
+        const grandTotal = totalPartsCost + totalLaborCost;
+        document.getElementById('statTotalCost').textContent = formatNumber(grandTotal);
+        document.getElementById('statCostBreakdown').textContent = `قطع: ${formatNumber(totalPartsCost)} ريال • شغل يد: ${formatNumber(totalLaborCost)} ريال`;
+        document.getElementById('statTotalCount').textContent = formatNumber(totalOperations);
+        document.getElementById('statLastDate').textContent = latestDate ? `آخر صيانة: ${latestDate}` : 'آخر صيانة: لا يوجد بعد';
+
+        // Sync Current Odometer Input
+        const effectiveOdo = Math.max(Number(appState.currentOdometer) || 0, maxLoggedOdometer);
+        if (effectiveOdo > (Number(appState.currentOdometer) || 0)) {
+          appState.currentOdometer = effectiveOdo;
+        }
+        if (document.activeElement !== currentOdometerInput) {
+          currentOdometerInput.value = appState.currentOdometer || '';
+        }
+
+        renderAnalyticsBreakdown(grandTotal);
+        renderSmartMaintenanceAlerts(appState.currentOdometer);
+        checkSampleDataBanner();
+      }
+
+      function renderAnalyticsBreakdown(grandTotal) {
+        const analyticsPanel = document.getElementById('analyticsPanel');
+        analyticsPanel.classList.toggle('hidden', !showAnalyticsPanel);
+        if (!showAnalyticsPanel) return;
+
+        document.getElementById('analyticsYearLabel').textContent =
+          selectedYearFilter === 'all' ? 'جميع السنوات' : `سنة ${selectedYearFilter}`;
+
+        const allParts = getAllMasterParts();
+        const catTotals = CATEGORIES_LIST.filter(c => c.id !== 'الكل').map(cat => {
+          let sum = 0;
+          allParts.filter(p => p.category === cat.id).forEach(part => {
+            (appState.partLogs[part.id] || []).forEach(log => {
+              if (selectedYearFilter !== 'all' && (!log.date || !log.date.startsWith(selectedYearFilter))) return;
+              sum += (Number(log.partPrice) || 0) + (Number(log.laborPrice) || 0);
+            });
+          });
+          return { label: cat.label, sum };
+        }).sort((a, b) => b.sum - a.sum);
+
+        const container = document.getElementById('analyticsBarsContainer');
+        container.innerHTML = catTotals.map(item => {
+          const pct = grandTotal > 0 ? Math.round((item.sum / grandTotal) * 100) : 0;
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-bold text-slate-700 dark:text-slate-300">${escapeHtml(item.label)}</span>
+                <span class="font-extrabold text-slate-900 dark:text-white">${formatNumber(item.sum)} ريال <span class="text-slate-400 font-normal">(${pct}%)</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-blue-600 transition-all duration-300" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderSmartMaintenanceAlerts(currentOdo) {
+        const panel = document.getElementById('smartAlertsPanel');
+        const listEl = document.getElementById('smartAlertsList');
+        const badgeEl = document.getElementById('alertsCountBadge');
+
+        if (!currentOdo || currentOdo <= 0) {
+          panel.classList.add('hidden');
+          badgeEl.classList.add('hidden');
+          return;
+        }
+
+        const alerts = [];
+        Object.entries(SERVICE_INTERVALS_KM).forEach(([partId, defaultIntervalKm]) => {
+          const logs = getSortedLogsForPart(partId);
+          if (logs.length === 0) return;
+          const lastLogWithOdo = [...logs].reverse().find(l => Number(l.odometer) > 0);
+          if (!lastLogWithOdo) return;
+
+          const smartEstimate = getSmartExpectedInterval(partId, lastLogWithOdo.subPart, lastLogWithOdo.partBrand);
+          const intervalKm = smartEstimate ? smartEstimate.km : defaultIntervalKm;
+          const actionLabel = smartEstimate ? smartEstimate.action : 'تشييك';
+
+          const drivenKm = currentOdo - Number(lastLogWithOdo.odometer);
+          const remainingKm = intervalKm - drivenKm;
+          const partMeta = FIXED_CAMRY_PARTS.find(p => p.id === partId);
+          if (!partMeta) return;
+
+          if (remainingKm <= 2000) {
+            alerts.push({
+              partId,
+              name: partMeta.name,
+              actionLabel,
+              drivenKm,
+              remainingKm,
+              isOverdue: remainingKm <= 0
+            });
+          }
+        });
+
+        if (alerts.length === 0) {
+          panel.classList.add('hidden');
+          badgeEl.classList.add('hidden');
+          return;
+        }
+
+        badgeEl.textContent = `${alerts.length} تنبيه`;
+        badgeEl.classList.remove('hidden');
+        panel.classList.remove('hidden');
+
+        listEl.innerHTML = alerts.map(a => {
+          const style = a.isOverdue
+            ? 'bg-rose-50 dark:bg-rose-950/50 border-rose-200 dark:border-rose-800 text-rose-800 dark:text-rose-200'
+            : 'bg-amber-50 dark:bg-amber-950/50 border-amber-200 dark:border-amber-800 text-amber-800 dark:text-amber-200';
+          const statusMsg = a.isOverdue
+            ? `موعد ${a.actionLabel} (تجاوز بـ ${formatNumber(Math.abs(a.remainingKm))} كم)`
+            : `${a.actionLabel} بعد ${formatNumber(a.remainingKm)} كم`;
+          return `
+            <button type="button" onclick="openPartDetailsModal('${escapeHtml(a.partId)}')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-bold transition-transform hover:scale-[1.01] cursor-pointer ${style}">
+              <span>${escapeHtml(a.name)}</span>
+              <span class="px-1.5 py-0.5 rounded bg-white/70 dark:bg-black/25 text-[11px] font-extrabold">${statusMsg}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      currentOdometerInput.addEventListener('change', (e) => {
+        const val = Number(e.target.value) || 0;
+        appState.currentOdometer = val >= 0 ? val : 0;
+        saveState();
+        renderApp();
+        showToast('تم تحديث ممشى السيارة الحالي');
+      });
+
+      yearFilterSelect.addEventListener('change', (e) => {
+        selectedYearFilter = e.target.value;
+        renderApp();
+      });
+
+      document.getElementById('toggleAnalyticsBtn').addEventListener('click', () => {
+        showAnalyticsPanel = !showAnalyticsPanel;
+        updateDashboardStats();
+      });
+
+      // --- Main Render Function (Grouped Clean Lists by Section) ---
+      function renderApp() {
+        updateDashboardStats();
+        renderCategoryPills();
+
+        const filteredParts = getFilteredParts();
+        const activeCatMeta = getCategoryMeta(selectedCategory);
+
+        document.getElementById('currentSectionHeading').textContent =
+          selectedCategory === 'الكل'
+            ? 'جميع أقسام الصيانة'
+            : activeCatMeta.label;
+
+        document.getElementById('filteredCountBadge').textContent = `${filteredParts.length} قطعة`;
+
+        let filteredSum = 0;
+        filteredParts.forEach(p => {
+          const logs = appState.partLogs[p.id] || [];
+          logs.forEach(l => {
+            filteredSum += (Number(l.partPrice) || 0) + (Number(l.laborPrice) || 0);
+          });
+        });
+        document.getElementById('filteredSumBadge').textContent = `الإجمالي: ${formatNumber(filteredSum)} ريال`;
+
+        const showEmptySpecialPrompt =
+          selectedCategory === 'قائمة خاصة' &&
+          filteredParts.length === 0 &&
+          !searchQuery.trim() &&
+          statusFilter === 'all';
+
+        if (filteredParts.length === 0 && !showEmptySpecialPrompt) {
+          partsGridContainer.innerHTML = '';
+          partsGridContainer.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+        emptyState.classList.add('hidden');
+        partsGridContainer.classList.remove('hidden');
+
+        // Group filtered parts inside one unified container separated by clean section headers
+        const orderedCategories = CATEGORIES_LIST.filter(c => c.id !== 'الكل');
+        const visibleCategoryIds = [];
+
+        const sectionsHtml = orderedCategories.map(cat => {
+          const groupItems = filteredParts.filter(p => p.category === cat.id);
+          const isSpecialSection = cat.id === 'قائمة خاصة';
+
+          if (groupItems.length === 0 && !(isSpecialSection && showEmptySpecialPrompt)) {
+            return '';
+          }
+
+          visibleCategoryIds.push(cat.id);
+          const isCollapsed = Boolean(collapsedSections[cat.id]);
+
+          const changedInGroup = groupItems.filter(p => (appState.partLogs[p.id] || []).length > 0).length;
+          let groupTotal = 0;
+          groupItems.forEach(p => {
+            (appState.partLogs[p.id] || []).forEach(l => {
+              groupTotal += (Number(l.partPrice) || 0) + (Number(l.laborPrice) || 0);
+            });
+          });
+
+          const rowsHtml = groupItems.length > 0 ? `
+            <div class="overflow-x-auto">
+              <table class="w-full text-right border-collapse">
+                <tbody class="divide-y divide-slate-200/80 dark:divide-slate-800">
+                  ${groupItems.map(part => {
+                    const logs = getSortedLogsForPart(part.id);
+                    const changeCount = logs.length;
+                    const latestLog = changeCount > 0 ? logs[changeCount - 1] : null;
+                    const partTotalSpent = logs.reduce((s, l) => s + (Number(l.partPrice) || 0) + (Number(l.laborPrice) || 0), 0);
+
+                    // Compute AI Expected Distance Progress for this part if odometer is available
+                    let lifespanHtml = '';
+                    if (latestLog && Number(latestLog.odometer) > 0 && Number(appState.currentOdometer) > 0) {
+                      const smartEst = getSmartExpectedInterval(part.id, latestLog.subPart, latestLog.partBrand);
+                      if (smartEst && smartEst.km > 0) {
+                        const driven = Math.max(0, Number(appState.currentOdometer) - Number(latestLog.odometer));
+                        const rem = smartEst.km - driven;
+                        const pct = Math.min(100, Math.round((driven / smartEst.km) * 100));
+                        const barColor = rem <= 0 ? 'bg-rose-500' : rem <= 2000 ? 'bg-amber-500' : 'bg-emerald-500';
+                        const textColor = rem <= 0 ? 'text-rose-600 dark:text-rose-400' : rem <= 2000 ? 'text-amber-600 dark:text-amber-400' : 'text-slate-500 dark:text-slate-400';
+                        const statusText = rem <= 0
+                          ? `حان موعد الـ${smartEst.action} (تجاوز بـ ${formatNumber(Math.abs(rem))} كم)`
+                          : `متبقي ${formatNumber(rem)} كم للـ${smartEst.action} (من ${formatNumber(smartEst.km)} كم)`;
+
+                        lifespanHtml = `
+                          <div class="mt-1.5 max-w-md space-y-1">
+                            <div class="flex items-center justify-between text-[11px] font-bold ${textColor}">
+                              <span>${statusText}</span>
+                              <span>${pct}%</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                              <div class="h-full rounded-full ${barColor} transition-all" style="width: ${pct}%"></div>
+                            </div>
+                          </div>
+                        `;
+                      }
+                    }
+
+                    return `
+                      <tr class="part-row flex flex-col md:table-row hover:bg-blue-50/40 dark:hover:bg-slate-800/60 transition-colors">
+                        <!-- Column 1: Part Name & Status -->
+                        <td class="pt-3.5 pb-1.5 md:py-3.5 px-4 sm:px-5 align-middle">
+                          <div class="flex items-start gap-2.5">
+                            <span class="mt-1.5 w-2 h-2 rounded-full shrink-0 ${changeCount > 0 ? 'bg-emerald-500 ring-4 ring-emerald-500/15' : 'bg-slate-300 dark:bg-slate-600'}"></span>
+                            <div class="min-w-0">
+                              <div class="flex items-center gap-2 flex-wrap">
+                                <button type="button" onclick="openPartDetailsModal('${escapeHtml(part.id)}')" class="text-sm font-extrabold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 text-right transition-colors cursor-pointer">
+                                  ${escapeHtml(part.name)}
+                                </button>
+                                ${part.isSpecial ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-300">خاص</span>` : ''}
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+
+                        <!-- Column 2: Last Change Info & Smart Expected Lifespan -->
+                        <td class="py-1 md:py-3.5 px-4 pr-8 md:pr-4 align-middle">
+                          ${changeCount > 0 ? `
+                            <div class="flex items-center gap-2 flex-wrap text-xs">
+                              <span class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-extrabold text-[11px]">
+                                ${formatOrdinalArabic(changeCount)}
+                              </span>
+                              ${latestLog.subPart ? `<span class="text-blue-700 dark:text-blue-300 font-bold">${escapeHtml(latestLog.subPart)}</span>` : ''}
+                              <span class="font-bold text-slate-600 dark:text-slate-300" dir="ltr">• ${escapeHtml(latestLog.date)}</span>
+                              ${latestLog.odometer ? `<span class="text-slate-500 dark:text-slate-400">• ${formatNumber(latestLog.odometer)} كم</span>` : ''}
+                              ${latestLog.partBrand ? `<span class="text-slate-500 dark:text-slate-400">(${escapeHtml(latestLog.partBrand)})</span>` : ''}
+                            </div>
+                            ${lifespanHtml}
+                          ` : `
+                            <span class="text-xs text-slate-400 dark:text-slate-500">— لم يُسجل بعد</span>
+                          `}
+                        </td>
+
+                        <!-- Column 3 & 4 Wrapper on Mobile, Separate Cells on Desktop -->
+                        <td class="pb-3.5 pt-2 md:py-3.5 px-4 pr-8 md:pr-4 align-middle flex items-center justify-between md:table-cell md:w-32">
+                          <div>
+                            <span class="text-sm font-extrabold ${partTotalSpent > 0 ? 'text-slate-900 dark:text-white' : 'text-slate-400 dark:text-slate-600'}">
+                              ${formatNumber(partTotalSpent)}
+                            </span>
+                            <span class="text-[11px] text-slate-400 mr-0.5">ريال</span>
+                          </div>
+
+                          <!-- Mobile Action Buttons -->
+                          <div class="flex md:hidden items-center gap-1.5">
+                            <button type="button" onclick="openPartDetailsModal('${escapeHtml(part.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
+                              changeCount > 0
+                                ? 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200'
+                                : 'bg-blue-600 hover:bg-blue-700 text-white'
+                            }">
+                              ${changeCount > 0 ? 'السجل' : '+ تسجيل'}
+                            </button>
+                            ${part.isSpecial ? `
+                              <button type="button" onclick="deleteSpecialItem('${escapeHtml(part.id)}')" title="حذف" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer">
+                                ✕
+                              </button>
+                            ` : ''}
+                          </div>
+                        </td>
+
+                        <!-- Column 4: Desktop Action Buttons -->
+                        <td class="hidden md:table-cell py-3.5 px-5 align-middle text-left w-36">
+                          <div class="inline-flex items-center justify-end gap-1.5">
+                            <button type="button" onclick="openPartDetailsModal('${escapeHtml(part.id)}')" class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition-colors cursor-pointer ${
+                              changeCount > 0
+                                ? 'bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200/80 dark:border-slate-700'
+                                : 'bg-blue-600 hover:bg-blue-700 text-white'
+                            }">
+                              ${changeCount > 0 ? 'السجل والتعديل' : '+ تسجيل'}
+                            </button>
+                            ${part.isSpecial ? `
+                              <button type="button" onclick="deleteSpecialItem('${escapeHtml(part.id)}')" title="حذف من القائمة الخاصة" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                              </button>
+                            ` : ''}
+                          </div>
+                        </td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          ` : `
+            <div class="p-8 text-center space-y-2.5">
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">لا توجد بنود مضافة في القائمة الخاصة حالياً.</p>
+              <button type="button" onclick="openSpecialItemModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer">
+                + إضافة بند جديد
+              </button>
+            </div>
+          `;
+
+          return `
+            <section class="${isCollapsed ? 'section-collapsed' : ''}">
+              <div class="px-4 sm:px-5 py-3 bg-slate-100/85 dark:bg-slate-800/90 ${isCollapsed ? '' : 'border-b border-slate-200 dark:border-slate-700/80'} flex items-center justify-between gap-3">
+                <button type="button" onclick="toggleSectionCollapse('${escapeHtml(cat.id)}')" class="flex items-center gap-2.5 min-w-0 text-right cursor-pointer group">
+                  <svg class="section-chevron w-4 h-4 text-slate-500 group-hover:text-slate-800 dark:group-hover:text-slate-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                  <h2 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">${escapeHtml(cat.id)}</h2>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700 shrink-0">
+                    ${isSpecialSection ? `${groupItems.length} بنود` : `${changedInGroup} / ${groupItems.length}`}
+                  </span>
+                </button>
+
+                <div class="flex items-center gap-3 shrink-0">
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200">
+                    ${formatNumber(groupTotal)} ريال
+                  </span>
+                  ${isSpecialSection ? `
+                    <button type="button" onclick="openSpecialItemModal()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white transition-colors cursor-pointer">
+                      <span>+ إضافة بند</span>
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+
+              ${isCollapsed ? '' : rowsHtml}
+            </section>
+          `;
+        }).filter(Boolean).join('');
+
+        partsGridContainer.innerHTML = sectionsHtml;
+
+        const allCollapsed = visibleCategoryIds.length > 0 && visibleCategoryIds.every(id => collapsedSections[id]);
+        toggleAllSectionsBtn.textContent = allCollapsed ? 'فتح الكل' : 'طي الكل';
+        toggleAllSectionsBtn.dataset.visibleIds = JSON.stringify(visibleCategoryIds);
+      }
+
+      window.toggleSectionCollapse = function (catId) {
+        collapsedSections[catId] = !collapsedSections[catId];
+        renderApp();
+      };
+
+      toggleAllSectionsBtn.addEventListener('click', () => {
+        let visibleIds = [];
+        try {
+          visibleIds = JSON.parse(toggleAllSectionsBtn.dataset.visibleIds || '[]');
+        } catch (e) {
+          visibleIds = CATEGORIES_LIST.filter(c => c.id !== 'الكل').map(c => c.id);
+        }
+        const allCollapsed = visibleIds.length > 0 && visibleIds.every(id => collapsedSections[id]);
+        visibleIds.forEach(id => {
+          collapsedSections[id] = !allCollapsed;
+        });
+        renderApp();
+      });
+
+      function updateSmartIntervalHintUI() {
+        const partId = document.getElementById('detailPartId').value;
+        const subVal = document.getElementById('changeSubPartSelect').value || '';
+        const brandVal = document.getElementById('changeBrand').value || '';
+        const hintBox = document.getElementById('aiSmartIntervalHint');
+        const hintText = document.getElementById('aiSmartIntervalText');
+        const warrantyInput = document.getElementById('changeWarranty');
+        const odoVal = Number(document.getElementById('changeOdometer').value) || 0;
+
+        const est = getSmartExpectedInterval(partId, subVal, brandVal);
+        if (est) {
+          hintText.textContent = est.reason;
+          hintBox.classList.remove('hidden');
+          if (odoVal > 0 && !warrantyInput.dataset.userEdited) {
+            warrantyInput.value = `${est.action} القادم عند ${formatNumber(odoVal + est.km)} كم`;
+          }
+        } else {
+          hintBox.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('changeSubPartSelect').addEventListener('change', updateSmartIntervalHintUI);
+      document.getElementById('changeBrand').addEventListener('input', updateSmartIntervalHintUI);
+      document.getElementById('changeOdometer').addEventListener('input', updateSmartIntervalHintUI);
+      document.getElementById('changeWarranty').addEventListener('input', (e) => {
+        e.target.dataset.userEdited = '1';
+      });
+
+      // --- Search & Status Filter Events ---
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle('hidden', !searchQuery);
+        clearSearchBtn.classList.toggle('flex', Boolean(searchQuery));
+        renderApp();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        clearSearchBtn.classList.remove('flex');
+        renderApp();
+      });
+
+      statusFilterSelect.addEventListener('change', (e) => {
+        statusFilter = e.target.value;
+        renderApp();
+      });
+
+      // --- Modal 1: Part Details & Change History (التغيير الأول، الثاني، الثالث...) ---
+      function updateChangeTotalPreview() {
+        const p = parseFloat(document.getElementById('changePartPrice').value) || 0;
+        const l = parseFloat(document.getElementById('changeLaborPrice').value) || 0;
+        document.getElementById('changeTotalPreview').textContent = `${formatNumber(p + l)} ريال`;
+      }
+
+      document.getElementById('changePartPrice').addEventListener('input', updateChangeTotalPreview);
+      document.getElementById('changeLaborPrice').addEventListener('input', updateChangeTotalPreview);
+
+      // --- Receipt Image Compression & Viewer (Feature 3) ---
+      function compressImageFile(file, maxWidth = 900, quality = 0.72) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              let w = img.width;
+              let h = img.height;
+              if (w > maxWidth) {
+                h = Math.round((h * maxWidth) / w);
+                w = maxWidth;
+              }
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function setReceiptPreview(base64Str) {
+        currentReceiptBase64 = base64Str || '';
+        const box = document.getElementById('receiptPreviewBox');
+        const img = document.getElementById('receiptPreviewImg');
+        const lbl = document.getElementById('receiptUploadLabel');
+        if (currentReceiptBase64) {
+          img.src = currentReceiptBase64;
+          box.classList.remove('hidden');
+          box.classList.add('flex');
+          lbl.textContent = 'تغيير الصورة';
+        } else {
+          img.src = '';
+          box.classList.add('hidden');
+          box.classList.remove('flex');
+          lbl.textContent = 'اختر / صور فاتورة';
+        }
+      }
+
+      document.getElementById('changeReceiptInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const compressed = await compressImageFile(file);
+          setReceiptPreview(compressed);
+          showToast('تم ضغط وإرفاق صورة الفاتورة');
+        } catch (err) {
+          showToast('تعذر معالجة الصورة المختارة', 'error');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      document.getElementById('removeReceiptBtn').addEventListener('click', () => {
+        setReceiptPreview('');
+      });
+
+      window.openReceiptViewer = function (src) {
+        if (!src) return;
+        document.getElementById('receiptFullImg').src = src;
+        receiptViewerModal.classList.remove('hidden');
+        receiptViewerModal.classList.add('flex');
+      };
+
+      window.closeReceiptViewer = function () {
+        receiptViewerModal.classList.add('hidden');
+        receiptViewerModal.classList.remove('flex');
+      };
+
+      window.openPartDetailsModal = function (partId) {
+        const part = getAllMasterParts().find(p => p.id === partId);
+        if (!part) return;
+
+        document.getElementById('detailPartId').value = part.id;
+        document.getElementById('detailModalIcon').innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>`;
+        document.getElementById('detailPartTitle').textContent = part.name;
+        document.getElementById('detailPartCategory').textContent = `${part.category} • (${part.unitType})`;
+
+        const lockBadge = document.getElementById('detailPartLockBadge');
+        const specialNameWrap = document.getElementById('specialItemNameEditWrap');
+        const specialNameInput = document.getElementById('specialItemNameInput');
+        const subPartWrap = document.getElementById('changeSubPartWrap');
+        const subPartSelect = document.getElementById('changeSubPartSelect');
+
+        if (part.isSpecial) {
+          lockBadge.textContent = 'قائمة خاصة';
+          lockBadge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300';
+          specialNameWrap.classList.remove('hidden');
+          specialNameInput.value = part.name;
+        } else {
+          lockBadge.textContent = 'قطعة أساسية';
+          lockBadge.className = 'px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+          specialNameWrap.classList.add('hidden');
+        }
+
+        if (Array.isArray(part.subOptions) && part.subOptions.length > 0) {
+          subPartWrap.classList.remove('hidden');
+          subPartSelect.innerHTML = part.subOptions
+            .map(opt => `<option value="${escapeHtml(opt)}">${escapeHtml(opt)}</option>`)
+            .join('');
+        } else {
+          subPartWrap.classList.add('hidden');
+          subPartSelect.innerHTML = '';
+        }
+
+        resetChangeSubForm(part.id);
+        renderPartChangesList(part.id);
+
+        partDetailsModal.classList.remove('hidden');
+        partDetailsModal.classList.add('flex');
+      };
+
+      window.closePartDetailsModal = function () {
+        partDetailsModal.classList.add('hidden');
+        partDetailsModal.classList.remove('flex');
+      };
+
+      function resetChangeSubForm(partId) {
+        const logs = getSortedLogsForPart(partId);
+        const nextNum = logs.length + 1;
+
+        document.getElementById('editingChangeId').value = '';
+        document.getElementById('changeFormHeading').textContent = `➕ تسجيل ${formatOrdinalArabic(nextNum)}`;
+        document.getElementById('saveChangeBtn').textContent = `حفظ ${formatOrdinalArabic(nextNum)}`;
+        document.getElementById('cancelEditChangeBtn').classList.add('hidden');
+
+        document.getElementById('changeDate').value = getTodayISO();
+        document.getElementById('changeOdometer').value = '';
+        document.getElementById('changePartPrice').value = '';
+        document.getElementById('changeLaborPrice').value = '';
+        document.getElementById('changeBrand').value = '';
+        document.getElementById('changeWorkshop').value = '';
+        const warrantyInput = document.getElementById('changeWarranty');
+        warrantyInput.value = '';
+        delete warrantyInput.dataset.userEdited;
+        document.getElementById('changeNotes').value = '';
+        setReceiptPreview('');
+        const subPartSelect = document.getElementById('changeSubPartSelect');
+        if (subPartSelect && subPartSelect.options.length > 0) {
+          subPartSelect.selectedIndex = 0;
+        }
+        updateSmartIntervalHintUI();
+        updateChangeTotalPreview();
+      }
+
+      document.getElementById('cancelEditChangeBtn').addEventListener('click', () => {
+        const partId = document.getElementById('detailPartId').value;
+        resetChangeSubForm(partId);
+      });
+
+      function renderPartChangesList(partId) {
+        const logs = getSortedLogsForPart(partId);
+        const container = document.getElementById('partChangesList');
+        const totalCost = logs.reduce((s, l) => s + (Number(l.partPrice) || 0) + (Number(l.laborPrice) || 0), 0);
+
+        document.getElementById('detailChangesCount').textContent = logs.length;
+        document.getElementById('detailPartTotalCost').textContent = `الإجمالي: ${formatNumber(totalCost)} ريال`;
+
+        if (logs.length === 0) {
+          container.innerHTML = `
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-dashed border-slate-200 dark:border-slate-700 text-center text-xs text-slate-500 dark:text-slate-400">
+              لم يتم تسجيل أي تغيير لهذه القطعة بعد. استخدم النموذج بالأسفل لتسجيل <strong>التغيير الأول</strong>.
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = logs.map((log, index) => {
+          const changeOrder = index + 1;
+          const p = Number(log.partPrice) || 0;
+          const l = Number(log.laborPrice) || 0;
+          const tot = p + l;
+
+          return `
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-lg text-xs font-extrabold bg-blue-600 text-white">
+                    ${formatOrdinalArabic(changeOrder)}
+                  </span>
+                  <span class="text-xs font-bold text-slate-700 dark:text-slate-200" dir="ltr">${escapeHtml(log.date)}</span>
+                  ${log.odometer ? `<span class="text-xs font-bold text-purple-600 dark:text-purple-400">• ممشى ${formatNumber(log.odometer)} كم</span>` : ''}
+                </div>
+
+                ${log.subPart ? `<div class="text-xs font-extrabold text-indigo-700 dark:text-indigo-300">📌 الجزء المحدد: ${escapeHtml(log.subPart)}</div>` : ''}
+
+                <div class="text-xs text-slate-600 dark:text-slate-300 flex items-center gap-2 flex-wrap">
+                  <span class="font-black text-slate-900 dark:text-white">${formatNumber(tot)} ريال</span>
+                  <span class="text-slate-400">(قطعة ${formatNumber(p)} + يد ${formatNumber(l)})</span>
+                  ${log.partBrand ? `<span class="text-blue-600 dark:text-blue-400 font-bold">• ${escapeHtml(log.partBrand)}</span>` : ''}
+                  ${log.workshop ? `<span class="text-slate-500">• ${escapeHtml(log.workshop)}</span>` : ''}
+                </div>
+
+                ${log.warrantyDue ? `<div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold">🛡️ ${escapeHtml(log.warrantyDue)}</div>` : ''}
+                ${log.notes ? `<div class="text-[11px] text-slate-500 dark:text-slate-400">📝 ${escapeHtml(log.notes)}</div>` : ''}
+                ${log.receiptImg ? `
+                  <div class="pt-1">
+                    <button type="button" onclick="openReceiptViewer('${log.receiptImg}')" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-100 hover:bg-blue-50 dark:bg-slate-700 dark:hover:bg-blue-900/40 text-blue-600 dark:text-blue-300 transition-colors cursor-pointer">
+                      🧾 عرض صورة الفاتورة
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
+                <button type="button" onclick="duplicateChangeEntry('${escapeHtml(partId)}', '${escapeHtml(log.id)}')" title="تكرار نفس البيانات بتاريخ اليوم وممشاك الحالي" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/50 dark:hover:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300 transition-colors cursor-pointer">
+                  تكرار
+                </button>
+                <button type="button" onclick="startEditChangeEntry('${escapeHtml(partId)}', '${escapeHtml(log.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-blue-50 dark:bg-slate-700 dark:hover:bg-blue-900/50 text-slate-700 dark:text-slate-200 hover:text-blue-600 transition-colors cursor-pointer">
+                  تعديل
+                </button>
+                <button type="button" onclick="deleteChangeEntry('${escapeHtml(partId)}', '${escapeHtml(log.id)}')" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-rose-50 dark:bg-slate-700 dark:hover:bg-rose-900/50 text-slate-700 dark:text-slate-200 hover:text-rose-600 transition-colors cursor-pointer">
+                  حذف
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // One-tap duplicate previous service log with today's date & current odometer
+      window.duplicateChangeEntry = function (partId, changeId) {
+        const logs = getSortedLogsForPart(partId);
+        const target = logs.find(l => l.id === changeId);
+        if (!target) return;
+
+        resetChangeSubForm(partId);
+        const subPartSelect = document.getElementById('changeSubPartSelect');
+        if (subPartSelect && target.subPart) {
+          subPartSelect.value = target.subPart;
+        }
+        document.getElementById('changeDate').value = getTodayISO();
+        document.getElementById('changeOdometer').value = appState.currentOdometer || target.odometer || '';
+        document.getElementById('changePartPrice').value = target.partPrice || '';
+        document.getElementById('changeLaborPrice').value = target.laborPrice || '';
+        document.getElementById('changeBrand').value = target.partBrand || '';
+        document.getElementById('changeWorkshop').value = target.workshop || '';
+        document.getElementById('changeNotes').value = target.notes || '';
+        updateSmartIntervalHintUI();
+        updateChangeTotalPreview();
+        showToast('تم نسخ بيانات الصيانة السابقة وتحديث التاريخ، اضغط حفظ للتأكيد');
+      };
+
+      window.deleteChangeEntry = function (partId, changeId) {
+        openConfirmDialog(
+          'حذف سجل التغيير',
+          'هل أنت متأكد من حذف سجل هذا التغيير؟ ستبقى القطعة نفسها محفوظة في القائمة.',
+          () => {
+            if (appState.partLogs[partId]) {
+              appState.partLogs[partId] = appState.partLogs[partId].filter(l => l.id !== changeId);
+              if (appState.partLogs[partId].length === 0) {
+                delete appState.partLogs[partId];
+              }
+            }
+            saveState();
+            renderPartChangesList(partId);
+            resetChangeSubForm(partId);
+            renderApp();
+            showToast('تم حذف سجل التغيير');
+          }
+        );
+      };
+
+      changeEntryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const partId = document.getElementById('detailPartId').value;
+        const editingChangeId = document.getElementById('editingChangeId').value;
+
+        // If special item, allow updating its title
+        const specialIdx = appState.specialItems.findIndex(s => s.id === partId);
+        if (specialIdx !== -1) {
+          const updatedName = document.getElementById('specialItemNameInput').value.trim();
+          if (updatedName) {
+            appState.specialItems[specialIdx].name = updatedName;
+          }
+        }
+
+        const subPartWrap = document.getElementById('changeSubPartWrap');
+        const subPartSelect = document.getElementById('changeSubPartSelect');
+        const selectedSubPart = (!subPartWrap.classList.contains('hidden') && subPartSelect.value) ? subPartSelect.value : '';
+
+        const entryPayload = {
+          id: editingChangeId || 'chg-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          isSample: false,
+          subPart: selectedSubPart,
+          date: document.getElementById('changeDate').value,
+          odometer: document.getElementById('changeOdometer').value ? Number(document.getElementById('changeOdometer').value) : null,
+          partPrice: document.getElementById('changePartPrice').value ? Number(document.getElementById('changePartPrice').value) : 0,
+          laborPrice: document.getElementById('changeLaborPrice').value ? Number(document.getElementById('changeLaborPrice').value) : 0,
+          partBrand: document.getElementById('changeBrand').value.trim(),
+          workshop: document.getElementById('changeWorkshop').value.trim(),
+          warrantyDue: document.getElementById('changeWarranty').value.trim(),
+          notes: document.getElementById('changeNotes').value.trim(),
+          receiptImg: currentReceiptBase64 || ''
+        };
+
+        if (!appState.partLogs[partId]) {
+          appState.partLogs[partId] = [];
+        }
+
+        if (editingChangeId) {
+          const idx = appState.partLogs[partId].findIndex(l => l.id === editingChangeId);
+          if (idx !== -1) appState.partLogs[partId][idx] = entryPayload;
+          showToast('تم تحديث بيانات التغيير بنجاح');
+        } else {
+          appState.partLogs[partId].push(entryPayload);
+          appState.opsSinceLastBackup = (Number(appState.opsSinceLastBackup) || 0) + 1;
+          showToast('تم تسجيل التغيير في سجل القطعة');
+        }
+
+        saveState();
+        renderPartChangesList(partId);
+        resetChangeSubForm(partId);
+        renderApp();
+      });
+
+      // --- Modal 2: Special / Custom List Items ("قائمة خاصة") ---
+      window.openSpecialItemModal = function () {
+        specialItemForm.reset();
+        document.getElementById('newSpecialDate').value = getTodayISO();
+        if (searchQuery.trim()) {
+          document.getElementById('newSpecialTitle').value = searchQuery.trim();
+        }
+        specialItemModal.classList.remove('hidden');
+        specialItemModal.classList.add('flex');
+        setTimeout(() => document.getElementById('newSpecialTitle').focus(), 50);
+      };
+
+      window.closeSpecialItemModal = function () {
+        specialItemModal.classList.add('hidden');
+        specialItemModal.classList.remove('flex');
+      };
+
+      document.getElementById('emptyAddSpecialBtn').addEventListener('click', openSpecialItemModal);
+
+      specialItemForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('newSpecialTitle').value.trim();
+        if (!title) return;
+
+        const newSpecialId = 'special-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+        appState.specialItems.unshift({
+          id: newSpecialId,
+          category: 'قائمة خاصة',
+          name: title,
+          unitType: 'خاص',
+          isSpecial: true
+        });
+
+        appState.partLogs[newSpecialId] = [
+          {
+            id: 'chg-' + Date.now(),
+            isSample: false,
+            date: document.getElementById('newSpecialDate').value || getTodayISO(),
+            odometer: document.getElementById('newSpecialOdo').value ? Number(document.getElementById('newSpecialOdo').value) : null,
+            partPrice: document.getElementById('newSpecialPartPrice').value ? Number(document.getElementById('newSpecialPartPrice').value) : 0,
+            laborPrice: document.getElementById('newSpecialLaborPrice').value ? Number(document.getElementById('newSpecialLaborPrice').value) : 0,
+            partBrand: '',
+            workshop: '',
+            warrantyDue: '',
+            notes: document.getElementById('newSpecialNotes').value.trim()
+          }
+        ];
+
+        saveState();
+        closeSpecialItemModal();
+        selectedCategory = 'قائمة خاصة';
+        searchQuery = '';
+        searchInput.value = '';
+        clearSearchBtn.classList.add('hidden');
+        renderApp();
+        showToast('تمت الإضافة إلى القائمة الخاصة بنجاح');
+      });
+
+      window.deleteSpecialItem = function (specialId) {
+        const target = appState.specialItems.find(s => s.id === specialId);
+        if (!target) return;
+        openConfirmDialog(
+          'حذف عنصر من القائمة الخاصة',
+          `هل أنت متأكد من حذف "${target.name}" من القائمة الخاصة؟`,
+          () => {
+            appState.specialItems = appState.specialItems.filter(s => s.id !== specialId);
+            delete appState.partLogs[specialId];
+            saveState();
+            renderApp();
+            showToast('تم الحذف من القائمة الخاصة');
+          }
+        );
+      };
+
+      // --- Modal 3: Backup, Restore & Excel Export ---
+      window.openBackupModal = function () {
+        backupModal.classList.remove('hidden');
+        backupModal.classList.add('flex');
+      };
+
+      window.closeBackupModal = function () {
+        backupModal.classList.add('hidden');
+        backupModal.classList.remove('flex');
+      };
+
+      document.getElementById('openBackupModalBtn').addEventListener('click', openBackupModal);
+
+      // Export JSON Backup
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const backupObj = {
+          app: 'Camry 2011 Fixed Catalog & Maintenance Log',
+          car: 'Toyota Camry 2011 GLX',
+          version: 2,
+          exportedAt: new Date().toISOString(),
+          state: appState
+        };
+        const blob = new Blob([JSON.stringify(backupObj, null, 2)], { type: 'application/json;charset=utf-8' });
+        triggerDownload(blob, `Camry-2011-Backup-${getTodayISO()}.json`);
+        appState.opsSinceLastBackup = 0;
+        saveState();
+        showToast('تم تنزيل ملف النسخة الاحتياطية (JSON)');
+      });
+
+      // Export CSV / Excel with UTF-8 BOM for proper Arabic rendering
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const allParts = getAllMasterParts();
+        const rowsData = [];
+
+        allParts.forEach(part => {
+          const logs = getSortedLogsForPart(part.id);
+          logs.forEach((log, idx) => {
+            const p = Number(log.partPrice) || 0;
+            const l = Number(log.laborPrice) || 0;
+            rowsData.push([
+              part.name,
+              log.subPart || '-',
+              part.category,
+              part.unitType,
+              formatOrdinalArabic(idx + 1),
+              log.date,
+              log.odometer || '',
+              p,
+              l,
+              p + l,
+              log.partBrand || '',
+              log.workshop || '',
+              log.warrantyDue || '',
+              log.notes || ''
+            ]);
+          });
+        });
+
+        if (rowsData.length === 0) {
+          showToast('لا توجد تغييرات مسجلة لتصديرها حالياً', 'warning');
+          return;
+        }
+
+        const headers = [
+          'القطعة / البند',
+          'الجزء / الجهة المحددة',
+          'التصنيف',
+          'النوع (طقم/منفرد)',
+          'رقم التغيير',
+          'التاريخ',
+          'قراءة العداد (كم)',
+          'سعر القطعة (ريال)',
+          'شغل اليد (ريال)',
+          'الإجمالي (ريال)',
+          'ماركة القطعة',
+          'الورشة / المحل',
+          'الضمان / التغيير القادم',
+          'ملاحظات'
+        ];
+
+        const csvEscape = (val) => {
+          const str = val === null || val === undefined ? '' : String(val);
+          return `"${str.replace(/"/g, '""')}"`;
+        };
+
+        const csvContent = '\uFEFF' + [
+          headers.map(csvEscape).join(','),
+          ...rowsData.map(r => r.map(csvEscape).join(','))
+        ].join('\r\n');
+
+        const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+        triggerDownload(blob, `Camry-2011-Maintenance-${getTodayISO()}.csv`);
+        showToast('تم تصدير جدول Excel / CSV بنجاح');
+      });
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // Import JSON Backup
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            const parsed = JSON.parse(evt.target.result);
+            if (!parsed || !parsed.state || typeof parsed.state.partLogs !== 'object') {
+              throw new Error('صيغة الملف غير متوافقة');
+            }
+
+            closeBackupModal();
+            openConfirmDialog(
+              'استعادة النسخة الاحتياطية',
+              'سيتم استعادة كافة سجلات التغيير والقائمة الخاصة من الملف المحفوظ. هل تود المتابعة؟',
+              () => {
+                appState = {
+                  partLogs: parsed.state.partLogs || {},
+                  specialItems: Array.isArray(parsed.state.specialItems) ? parsed.state.specialItems : []
+                };
+                saveState();
+                renderApp();
+                showToast('تمت استعادة النسخة الاحتياطية بنجاح!');
+              }
+            );
+          } catch (err) {
+            showToast('فشل قراءة الملف: تأكد أنه ملف نسخة احتياطية صحيح', 'error');
+          } finally {
+            e.target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // --- Modal 4: Custom Confirmation Dialog ---
+      function openConfirmDialog(title, message, onConfirm) {
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').textContent = message;
+        confirmCallback = onConfirm;
+        confirmModal.classList.remove('hidden');
+        confirmModal.classList.add('flex');
+      }
+
+      function closeConfirmDialog() {
+        confirmModal.classList.add('hidden');
+        confirmModal.classList.remove('flex');
+        confirmCallback = null;
+      }
+
+      document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmDialog);
+      document.getElementById('confirmProceedBtn').addEventListener('click', () => {
+        if (typeof confirmCallback === 'function') confirmCallback();
+        closeConfirmDialog();
+      });
+
+      // Close modals on backdrop click or Escape key
+      [partDetailsModal, specialItemModal, backupModal, confirmModal, cloudSyncModal, reportModal, receiptViewerModal, batchEntryModal, specsModal].forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+          }
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closePartDetailsModal();
+          closeSpecialItemModal();
+          closeBackupModal();
+          closeConfirmDialog();
+          closeCloudModal();
+          closeReportModal();
+          closeReceiptViewer();
+          closeBatchModal();
+          closeSpecsModal();
+        }
+      });
+
+      // --- Modal 8: Multi-Part Batch Workshop Entry Logic ---
+      const BATCH_PRESETS = {
+        tuneup: [
+          { partId: 'core-eng-plugs', subPart: 'بواجي إيريديوم (Iridium)' },
+          { partId: 'core-oil-air', subPart: 'فلتر هواء أصلي' },
+          { partId: 'core-eng-throttle', subPart: 'تنظيف بوابة الهواء (ثروتل) وحساس الهواء + برمجة' },
+          { partId: 'core-oil-fuel', subPart: 'صفاية بنزين داخل التانكي فقط' }
+        ],
+        fluids: [
+          { partId: 'core-oil-engine', subPart: 'زيت تخليقي بالكامل 5W30 + سيفون أصلي' },
+          { partId: 'core-oil-air', subPart: 'فلتر هواء أصلي' },
+          { partId: 'core-oil-cabin', subPart: 'فلتر مكيف كربوني (منقي للروائح)' }
+        ],
+        suspension: [
+          { partId: 'core-sus-shocks', subPart: 'طقم مساعدات أمامية (يمين ويسار)' },
+          { partId: 'core-sus-arms', subPart: 'طقم مقصات أمامية (يمين ويسار)' },
+          { partId: 'core-sus-links', subPart: 'طقم مسامير توازن أمامية (يمين ويسار)' },
+          { partId: 'core-sus-align', subPart: 'ميزان أذرعة أمامي إلكتروني' }
+        ],
+        brakes: [
+          { partId: 'core-brk-pads', subPart: 'طقم فحمات أمامية (وكالة)' },
+          { partId: 'core-brk-rotors', subPart: 'خرط هوبات أمامية' },
+          { partId: 'core-brk-fluid', subPart: 'زيت فرامل DOT 3 (تغيير وتنسيم كامل)' }
+        ]
+      };
+
+      function buildBatchPartSelectOptions(selectedPartId) {
+        const grouped = {};
+        getAllMasterParts().forEach(p => {
+          if (!grouped[p.category]) grouped[p.category] = [];
+          grouped[p.category].push(p);
+        });
+        return Object.entries(grouped).map(([cat, items]) => `
+          <optgroup label="${escapeHtml(cat)}">
+            ${items.map(p => `<option value="${escapeHtml(p.id)}" ${p.id === selectedPartId ? 'selected' : ''}>${escapeHtml(p.name)}</option>`).join('')}
+          </optgroup>
+        `).join('');
+      }
+
+      function buildBatchSubOptionsHtml(partId, selectedSub) {
+        const part = getAllMasterParts().find(p => p.id === partId);
+        if (!part || !Array.isArray(part.subOptions) || part.subOptions.length === 0) {
+          return '<option value="">— بدون تحديد فرعي —</option>';
+        }
+        return part.subOptions.map(opt =>
+          `<option value="${escapeHtml(opt)}" ${opt === selectedSub ? 'selected' : ''}>${escapeHtml(opt)}</option>`
+        ).join('');
+      }
+
+      function updateBatchTotalsUI() {
+        const rows = document.querySelectorAll('#batchRowsContainer .batch-row');
+        document.getElementById('batchRowsCount').textContent = rows.length;
+        let grand = 0;
+        rows.forEach(r => {
+          const p = parseFloat(r.querySelector('.batch-part-price').value) || 0;
+          const l = parseFloat(r.querySelector('.batch-labor-price').value) || 0;
+          grand += p + l;
+        });
+        document.getElementById('batchGrandTotalPreview').textContent = `${formatNumber(grand)} ريال`;
+      }
+
+      function appendBatchRow(partId = 'core-oil-engine', subPart = '', partPrice = '', laborPrice = '') {
+        const container = document.getElementById('batchRowsContainer');
+        const row = document.createElement('div');
+        row.className = 'batch-row p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center';
+
+        row.innerHTML = `
+          <div class="md:col-span-4">
+            <label class="block text-[10px] font-bold text-slate-400 mb-0.5">القطعة</label>
+            <select class="batch-part-select w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-extrabold text-slate-900 dark:text-white cursor-pointer">
+              ${buildBatchPartSelectOptions(partId)}
+            </select>
+          </div>
+          <div class="md:col-span-4">
+            <label class="block text-[10px] font-bold text-slate-400 mb-0.5">النوع / الجهة</label>
+            <select class="batch-sub-select w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer">
+              ${buildBatchSubOptionsHtml(partId, subPart)}
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2 md:col-span-3">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 mb-0.5">سعر القطعة</label>
+              <input type="number" min="0" step="0.01" placeholder="0" value="${partPrice}" class="batch-part-price w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-slate-400 mb-0.5">شغل اليد</label>
+              <input type="number" min="0" step="0.01" placeholder="0" value="${laborPrice}" class="batch-labor-price w-full px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-900 dark:text-white" />
+            </div>
+          </div>
+          <div class="md:col-span-1 flex justify-end md:pt-4">
+            <button type="button" class="remove-batch-row p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer" title="إزالة">
+              ✕
+            </button>
+          </div>
+        `;
+
+        const partSel = row.querySelector('.batch-part-select');
+        const subSel = row.querySelector('.batch-sub-select');
+        partSel.addEventListener('change', () => {
+          subSel.innerHTML = buildBatchSubOptionsHtml(partSel.value, '');
+        });
+        row.querySelector('.batch-part-price').addEventListener('input', updateBatchTotalsUI);
+        row.querySelector('.batch-labor-price').addEventListener('input', updateBatchTotalsUI);
+        row.querySelector('.remove-batch-row').addEventListener('click', () => {
+          if (document.querySelectorAll('#batchRowsContainer .batch-row').length > 1) {
+            row.remove();
+            updateBatchTotalsUI();
+          } else {
+            showToast('يجب أن تحتوي الزيارة على قطعة واحدة على الأقل', 'warning');
+          }
+        });
+
+        container.appendChild(row);
+        updateBatchTotalsUI();
+      }
+
+      window.applyBatchPreset = function (presetKey) {
+        const items = BATCH_PRESETS[presetKey];
+        if (!items) return;
+        const container = document.getElementById('batchRowsContainer');
+        container.innerHTML = '';
+        items.forEach(item => appendBatchRow(item.partId, item.subPart));
+      };
+
+      window.openBatchModal = function (presetKey = '') {
+        batchEntryForm.reset();
+        document.getElementById('batchDate').value = getTodayISO();
+        document.getElementById('batchOdometer').value = appState.currentOdometer || '';
+        const container = document.getElementById('batchRowsContainer');
+        container.innerHTML = '';
+
+        if (presetKey && BATCH_PRESETS[presetKey]) {
+          applyBatchPreset(presetKey);
+        } else {
+          appendBatchRow('core-oil-engine');
+          appendBatchRow('core-oil-air');
+        }
+
+        batchEntryModal.classList.remove('hidden');
+        batchEntryModal.classList.add('flex');
+      };
+
+      window.closeBatchModal = function () {
+        batchEntryModal.classList.add('hidden');
+        batchEntryModal.classList.remove('flex');
+      };
+
+      document.getElementById('addBatchRowBtn').addEventListener('click', () => appendBatchRow('core-brk-pads'));
+
+      batchEntryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const dateVal = document.getElementById('batchDate').value || getTodayISO();
+        const odoVal = document.getElementById('batchOdometer').value ? Number(document.getElementById('batchOdometer').value) : null;
+        const workshopVal = document.getElementById('batchWorkshop').value.trim();
+        const brandVal = document.getElementById('batchBrand').value.trim();
+        const notesVal = document.getElementById('batchNotes').value.trim();
+
+        const rows = document.querySelectorAll('#batchRowsContainer .batch-row');
+        let savedCount = 0;
+
+        rows.forEach((row, i) => {
+          const partId = row.querySelector('.batch-part-select').value;
+          const subPart = row.querySelector('.batch-sub-select').value || '';
+          const partPrice = row.querySelector('.batch-part-price').value ? Number(row.querySelector('.batch-part-price').value) : 0;
+          const laborPrice = row.querySelector('.batch-labor-price').value ? Number(row.querySelector('.batch-labor-price').value) : 0;
+
+          if (!partId) return;
+          if (!appState.partLogs[partId]) appState.partLogs[partId] = [];
+
+          const smartEst = getSmartExpectedInterval(partId, subPart, brandVal);
+          const autoWarranty = (smartEst && odoVal > 0)
+            ? `${smartEst.action} القادم عند ${formatNumber(odoVal + smartEst.km)} كم`
+            : '';
+
+          appState.partLogs[partId].push({
+            id: `chg-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+            isSample: false,
+            subPart,
+            date: dateVal,
+            odometer: odoVal,
+            partPrice,
+            laborPrice,
+            partBrand: brandVal,
+            workshop: workshopVal,
+            warrantyDue: autoWarranty,
+            notes: notesVal,
+            receiptImg: ''
+          });
+          savedCount += 1;
+        });
+
+        if (savedCount > 0) {
+          appState.opsSinceLastBackup = (Number(appState.opsSinceLastBackup) || 0) + savedCount;
+          saveState();
+          renderApp();
+          closeBatchModal();
+          showToast(`تم تسجيل ${savedCount} قطع في دخلة الورشة بنجاح!`);
+        }
+      });
+
+      // --- Modal 9: Camry 2011 Quick Specs Modal ---
+      window.openSpecsModal = function () {
+        specsModal.classList.remove('hidden');
+        specsModal.classList.add('flex');
+      };
+
+      window.closeSpecsModal = function () {
+        specsModal.classList.add('hidden');
+        specsModal.classList.remove('flex');
+      };
+
+      // --- Quick Actions Corner Dropdown Toggle ---
+      const quickMenuToggleBtn = document.getElementById('quickMenuToggleBtn');
+      const quickActionsDropdown = document.getElementById('quickActionsDropdown');
+
+      window.closeQuickMenu = function () {
+        if (!quickActionsDropdown) return;
+        quickActionsDropdown.classList.add('hidden');
+        if (quickMenuToggleBtn) quickMenuToggleBtn.setAttribute('aria-expanded', 'false');
+      };
+
+      if (quickMenuToggleBtn && quickActionsDropdown) {
+        quickMenuToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const willOpen = quickActionsDropdown.classList.contains('hidden');
+          quickActionsDropdown.classList.toggle('hidden', !willOpen);
+          quickMenuToggleBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!quickActionsDropdown.contains(e.target) && !quickMenuToggleBtn.contains(e.target)) {
+            closeQuickMenu();
+          }
+        });
+      }
+
+      // --- Edit Existing Change Entry ---
+      window.startEditChangeEntry = function (partId, changeId) {
+        const logs = getSortedLogsForPart(partId);
+        const index = logs.findIndex(l => l.id === changeId);
+        if (index === -1) return;
+        const target = logs[index];
+
+        document.getElementById('editingChangeId').value = target.id;
+        document.getElementById('changeFormHeading').textContent = `✏️ تعديل ${formatOrdinalArabic(index + 1)}`;
+        document.getElementById('saveChangeBtn').textContent = `حفظ تعديلات ${formatOrdinalArabic(index + 1)}`;
+        document.getElementById('cancelEditChangeBtn').classList.remove('hidden');
+
+        const subPartSelect = document.getElementById('changeSubPartSelect');
+        if (subPartSelect && target.subPart) {
+          subPartSelect.value = target.subPart;
+        }
+        document.getElementById('changeDate').value = target.date || getTodayISO();
+        document.getElementById('changeOdometer').value = target.odometer || '';
+        document.getElementById('changePartPrice').value = target.partPrice || '';
+        document.getElementById('changeLaborPrice').value = target.laborPrice || '';
+        document.getElementById('changeBrand').value = target.partBrand || '';
+        document.getElementById('changeWorkshop').value = target.workshop || '';
+        const warrantyInput = document.getElementById('changeWarranty');
+        warrantyInput.value = target.warrantyDue || '';
+        if (target.warrantyDue) warrantyInput.dataset.userEdited = '1';
+        document.getElementById('changeNotes').value = target.notes || '';
+        setReceiptPreview(target.receiptImg || '');
+        updateChangeTotalPreview();
+        changeEntryForm.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      };
+
+      // --- Modal 6: Printable & WhatsApp Service Report ---
+      window.openReportModal = function () {
+        const area = document.getElementById('printReportArea');
+        const allParts = getAllMasterParts();
+        const records = [];
+        let grandParts = 0;
+        let grandLabor = 0;
+
+        allParts.forEach(part => {
+          const logs = getSortedLogsForPart(part.id);
+          logs.forEach((log, idx) => {
+            const p = Number(log.partPrice) || 0;
+            const l = Number(log.laborPrice) || 0;
+            grandParts += p;
+            grandLabor += l;
+            records.push({
+              partName: part.name,
+              subPart: log.subPart || '',
+              category: part.category,
+              orderText: formatOrdinalArabic(idx + 1),
+              date: log.date || '-',
+              odometer: log.odometer,
+              partPrice: p,
+              laborPrice: l,
+              total: p + l,
+              brand: log.partBrand || '',
+              workshop: log.workshop || '',
+              warrantyDue: log.warrantyDue || ''
+            });
+          });
+        });
+
+        records.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+        const grandTotal = grandParts + grandLabor;
+        const issueDate = getTodayISO();
+        const reportRef = `CM11-${issueDate.replace(/-/g, '')}-${records.length}`;
+
+        area.innerHTML = `
+          <div class="rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden bg-white dark:bg-slate-900 shadow-xs">
+            <!-- Luxury Executive Header Banner -->
+            <div class="bg-gradient-to-l from-slate-900 via-slate-800 to-blue-950 text-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0">
+                  <svg class="w-7 h-7 text-blue-300" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h4 class="text-lg sm:text-xl font-black tracking-tight">سجل الصيانة المعتمد</h4>
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-blue-500/25 text-blue-200 border border-blue-400/30">
+                      نسخة موثّقة
+                    </span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300 font-bold mt-0.5" dir="ltr">
+                    Toyota Camry 2011 • GLX 2.4L (2AZ-FE)
+                  </p>
+                </div>
+              </div>
+
+              <div class="sm:text-left text-xs space-y-1 bg-white/5 border border-white/10 rounded-xl px-3.5 py-2.5 shrink-0">
+                <div class="text-slate-300">تاريخ الإصدار: <strong class="text-white" dir="ltr">${issueDate}</strong></div>
+                <div class="text-slate-300">رقم المرجع: <strong class="text-blue-300 font-mono" dir="ltr">${reportRef}</strong></div>
+              </div>
+            </div>
+
+            <!-- 4 Executive Summary Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 border-b border-slate-200 dark:border-slate-800 divide-y sm:divide-y-0 sm:divide-x sm:divide-x-reverse divide-slate-200 dark:divide-slate-800 bg-slate-50/70 dark:bg-slate-800/40">
+              <div class="p-3.5 sm:p-4">
+                <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">قراءة العداد الحالية</div>
+                <div class="text-sm sm:text-base font-black text-slate-900 dark:text-white mt-0.5">
+                  ${appState.currentOdometer ? `${formatNumber(appState.currentOdometer)} كم` : 'غير محدد'}
+                </div>
+              </div>
+              <div class="p-3.5 sm:p-4">
+                <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">عدد عمليات الصيانة</div>
+                <div class="text-sm sm:text-base font-black text-slate-900 dark:text-white mt-0.5">
+                  ${formatNumber(records.length)} عملية
+                </div>
+              </div>
+              <div class="p-3.5 sm:p-4">
+                <div class="text-[11px] font-bold text-slate-500 dark:text-slate-400">قطع الغيار / شغل اليد</div>
+                <div class="text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 mt-1">
+                  ${formatNumber(grandParts)} + ${formatNumber(grandLabor)} ريال
+                </div>
+              </div>
+              <div class="p-3.5 sm:p-4 bg-blue-50/60 dark:bg-blue-950/30">
+                <div class="text-[11px] font-bold text-blue-700 dark:text-blue-300">الإجمالي الكلي</div>
+                <div class="text-base sm:text-lg font-black text-blue-700 dark:text-blue-400 mt-0.5">
+                  ${formatNumber(grandTotal)} ريال
+                </div>
+              </div>
+            </div>
+
+            <!-- Detailed Maintenance Table -->
+            <div class="p-4 sm:p-5">
+              ${records.length === 0 ? `
+                <p class="py-8 text-center text-sm text-slate-500">لا توجد عمليات صيانة مسجلة لعرضها في التقرير.</p>
+              ` : `
+                <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
+                  <table class="w-full text-right text-xs border-collapse">
+                    <thead>
+                      <tr class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-extrabold border-b border-slate-200 dark:border-slate-700">
+                        <th class="py-3 px-3 w-8 text-center">#</th>
+                        <th class="py-3 px-3">القطعة / البند</th>
+                        <th class="py-3 px-3">المواصفة والماركة</th>
+                        <th class="py-3 px-3">الورشة</th>
+                        <th class="py-3 px-3">التاريخ</th>
+                        <th class="py-3 px-3">الممشى</th>
+                        <th class="py-3 px-3 text-left">التكلفة</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200/80 dark:divide-slate-800">
+                      ${records.map((r, i) => `
+                        <tr class="${i % 2 === 1 ? 'bg-slate-50/60 dark:bg-slate-800/30' : 'bg-white dark:bg-slate-900'}">
+                          <td class="py-2.5 px-3 text-center font-bold text-slate-400">${i + 1}</td>
+                          <td class="py-2.5 px-3">
+                            <div class="font-extrabold text-slate-900 dark:text-white">${escapeHtml(r.partName)}</div>
+                            <div class="text-[10px] font-bold text-blue-600 dark:text-blue-400">${escapeHtml(r.category)} • ${r.orderText}</div>
+                          </td>
+                          <td class="py-2.5 px-3 text-slate-700 dark:text-slate-300">
+                            ${r.subPart ? `<div class="font-bold">${escapeHtml(r.subPart)}</div>` : ''}
+                            ${r.brand ? `<div class="text-[11px] text-slate-500">${escapeHtml(r.brand)}</div>` : (!r.subPart ? '-' : '')}
+                          </td>
+                          <td class="py-2.5 px-3 text-slate-600 dark:text-slate-300">${escapeHtml(r.workshop || '-')}</td>
+                          <td class="py-2.5 px-3 font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap" dir="ltr">${escapeHtml(r.date)}</td>
+                          <td class="py-2.5 px-3 font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">${r.odometer ? formatNumber(r.odometer) + ' كم' : '-'}</td>
+                          <td class="py-2.5 px-3 text-left whitespace-nowrap">
+                            <div class="font-black text-slate-900 dark:text-white">${formatNumber(r.total)} ريال</div>
+                            ${(r.partPrice > 0 && r.laborPrice > 0) ? `<div class="text-[10px] text-slate-400">${formatNumber(r.partPrice)} + ${formatNumber(r.laborPrice)}</div>` : ''}
+                          </td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              `}
+
+              <!-- Luxury Report Footer -->
+              <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+                <span>تم إنشاء هذا السجل آلياً عبر نظام إدارة صيانة <strong>Camry 2011 GLX</strong></span>
+                <span>تاريخ الطباعة: <strong dir="ltr">${issueDate}</strong> • المرجع: <strong dir="ltr">${reportRef}</strong></span>
+              </div>
+            </div>
+          </div>
+        `;
+
+        reportModal.classList.remove('hidden');
+        reportModal.classList.add('flex');
+      };
+
+      window.closeReportModal = function () {
+        reportModal.classList.add('hidden');
+        reportModal.classList.remove('flex');
+      };
+
+      document.getElementById('openReportModalBtn').addEventListener('click', openReportModal);
+      document.getElementById('printReportBtn').addEventListener('click', () => {
+        const reportHtml = document.getElementById('printReportArea').innerHTML;
+        const fullDoc = `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تقرير صيانة معتمد - Camry 2011 GLX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>
+    @page { size: A4 portrait; margin: 14mm; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 24px;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; padding: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="no-print max-w-4xl mx-auto mb-5 p-4 rounded-2xl bg-slate-900 text-white flex flex-col sm:flex-row items-center justify-between gap-3 shadow-lg">
+    <div>
+      <div class="text-sm font-extrabold">معاينة التقرير الفاخر للطباعة أو الحفظ كـ PDF</div>
+      <div class="text-xs text-slate-300 mt-0.5">تأكد من تفعيل خيار "رسومات الخلفية / Background graphics" في نافذة الطباعة لإظهار الألوان الفاخرة</div>
+    </div>
+    <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold cursor-pointer shrink-0 shadow-sm">
+      🖨️ طباعة / حفظ PDF الآن
+    </button>
+  </div>
+  <div class="max-w-4xl mx-auto">${reportHtml}</div>
+  <script>window.onload = function() { setTimeout(function() { try { window.print(); } catch(e) {} }, 500); };<\/script>
+</body>
+</html>`;
+
+        // Try opening a clean print window first (works when hosted on GitHub/web)
+        const printWin = window.open('', '_blank', 'width=960,height=760');
+        if (printWin) {
+          printWin.document.open();
+          printWin.document.write(fullDoc);
+          printWin.document.close();
+          return;
+        }
+
+        // Fallback for restricted iFrames (like Gemini preview): download printable report file
+        const blob = new Blob([fullDoc], { type: 'text/html;charset=utf-8' });
+        triggerDownload(blob, `Camry-2011-Official-Report-${getTodayISO()}.html`);
+        showToast('تم تنزيل التقرير الفاخر الجاهز للطباعة والحفظ كـ PDF');
+      });
+
+      document.getElementById('copyWhatsappReportBtn').addEventListener('click', () => {
+        const allParts = getAllMasterParts();
+        const lines = [
+          `🚗 *سجل صيانة Camry 2011 GLX*`,
+          appState.currentOdometer ? `📍 العداد الحالي: ${formatNumber(appState.currentOdometer)} كم` : '',
+          `📅 التاريخ: ${getTodayISO()}`,
+          `-------------------------`
+        ].filter(Boolean);
+
+        let grandTotal = 0;
+        allParts.forEach(part => {
+          const logs = getSortedLogsForPart(part.id);
+          logs.forEach((log, idx) => {
+            const tot = (Number(log.partPrice) || 0) + (Number(log.laborPrice) || 0);
+            grandTotal += tot;
+            lines.push(`• *${part.name}* (${formatOrdinalArabic(idx + 1)})${log.subPart ? ` - ${log.subPart}` : ''} | ${log.date}${log.odometer ? ` | ${formatNumber(log.odometer)} كم` : ''} | ${formatNumber(tot)} ريال`);
+          });
+        });
+
+        lines.push(`-------------------------`);
+        lines.push(`💰 *الإجمالي الكلي:* ${formatNumber(grandTotal)} ريال`);
+
+        const text = lines.join('\n');
+        const tempArea = document.createElement('textarea');
+        tempArea.value = text;
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempArea);
+        showToast('تم نسخ ملخص التقرير جاهزاً للصق في واتساب!');
+      });
+
+      // --- Initialize Application ---
+      initTheme();
+      loadCloudConfig();
+      loadState();
+      renderApp();
+      if (cloudConfig.dbUrl) {
+        pullStateFromCloud(true);
+      }
+    })();
+  </script>
+</body>
+</html>
